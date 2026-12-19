@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0d0a24"/><stop offset="1" stop-color="#120f35"/></linearGradient>
+    <linearGradient id="plat" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8a2be2" stop-opacity=".5"/><stop offset="1" stop-color="#8a2be2" stop-opacity=".08"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#8a2be2" stop-opacity=".4"/><stop offset="1" stop-color="#8a2be2" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <ellipse cx="350" cy="200" rx="260" ry="150" fill="url(#glow)"/>
+  <g stroke="#8a2be2" stroke-opacity=".25" fill="none"><path d="M0 300 H640 M0 250 H640 M0 200 H640 M160 0 V360 M320 0 V360 M480 0 V360"/></g>
+  <g fill="url(#plat)" stroke="#00f0ff" stroke-opacity=".8" stroke-width="2">
+    <rect x="40" y="270" width="170" height="18" rx="4"/><rect x="240" y="220" width="150" height="18" rx="4"/>
+    <rect x="430" y="170" width="160" height="18" rx="4"/><rect x="150" y="120" width="140" height="18" rx="4"/>
+    <rect x="390" y="75" width="110" height="18" rx="4"/>
+  </g>
+  <g font-family="Georgia,serif" font-size="46" font-weight="700" text-anchor="middle">
+    <text x="300" y="305" fill="#00f0ff" opacity=".9">&#960;</text>
+    <text x="315" y="255" fill="#c084fc" opacity=".9">&#952;</text>
+    <text x="505" y="205" fill="#00f0ff" opacity=".9">&#945;</text>
+    <text x="220" y="155" fill="#c084fc" opacity=".9">&#955;</text>
+    <text x="445" y="110" fill="#00f0ff" opacity=".9">&#960;</text>
+  </g>
+  <circle cx="110" cy="248" r="9" fill="#00f0ff" fill-opacity=".35" stroke="#00f0ff"/>
+  <g fill="#00f0ff"><circle cx="90" cy="90" r="2"/><circle cx="580" cy="110" r="2"/><circle cx="540" cy="280" r="1.5"/><circle cx="360" cy="310" r="1.5"/></g>
+  <text x="28" y="42" fill="#e8edf7" font-family="monospace" font-size="19" font-weight="700" letter-spacing="3">SYMBOLED</text>
+  <text x="28" y="62" fill="#c084fc" font-family="monospace" font-size="9" letter-spacing="2">18 LEVELS // PUZZLE PLATFORMER</text>
+</svg>

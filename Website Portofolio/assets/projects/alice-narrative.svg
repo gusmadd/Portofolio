@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071a20"/><stop offset="1" stop-color="#12102c"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#00f0ff" stop-opacity=".4"/><stop offset="1" stop-color="#00f0ff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#00f0ff"/><stop offset="1" stop-color="#8a2be2"/></linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <ellipse cx="320" cy="185" rx="230" ry="130" fill="url(#glow)"/>
+  <g stroke="#00f0ff" stroke-opacity=".14"><path d="M0 300 L320 180 L640 300 M0 330 L320 180 L640 330 M120 360 L320 180 M520 360 L320 180"/></g>
+  <ellipse cx="320" cy="180" rx="72" ry="96" fill="#00f0ff" fill-opacity=".1" stroke="url(#frame)" stroke-width="3"/>
+  <ellipse cx="320" cy="180" rx="52" ry="74" fill="#8a2be2" fill-opacity=".18"/>
+  <g fill="none" stroke="url(#frame)" stroke-width="2">
+    <rect x="78" y="110" width="86" height="104" rx="4" transform="rotate(-9 121 162)"/>
+    <rect x="476" y="105" width="86" height="104" rx="4" transform="rotate(9 519 157)"/>
+    <rect x="120" y="230" width="62" height="76" rx="4" transform="rotate(6 151 268)"/>
+  </g>
+  <g fill="#8a2be2" fill-opacity=".35"><rect x="86" y="118" width="70" height="88" rx="2" transform="rotate(-9 121 162)"/><rect x="484" y="113" width="70" height="88" rx="2" transform="rotate(9 519 157)"/></g>
+  <g transform="translate(300,155)" fill="none" stroke="#00f0ff" stroke-width="2"><circle cx="20" cy="20" r="7"/><path d="M25 25 l24 24 M42 42 l10 -10 M46 46 l8 8"/></g>
+  <g fill="#00f0ff"><circle cx="70" cy="60" r="2"/><circle cx="580" cy="70" r="2"/><circle cx="540" cy="300" r="1.5"/></g>
+  <text x="28" y="42" fill="#e8edf7" font-family="monospace" font-size="18" font-weight="700" letter-spacing="3">ALICE / NARRATIVE</text>
+  <text x="28" y="62" fill="#00f0ff" font-family="monospace" font-size="9" letter-spacing="2">POINT &amp; CLICK // JSON SAVE</text>
+</svg>

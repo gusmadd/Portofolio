@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#080e20"/><stop offset="1" stop-color="#141033"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#00f0ff" stop-opacity=".3"/><stop offset="1" stop-color="#00f0ff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <ellipse cx="320" cy="180" rx="250" ry="140" fill="url(#glow)"/>
+  <g stroke="#00f0ff" stroke-opacity=".1"><path d="M40 20 V340 M100 20 V340 M160 20 V340 M220 20 V340 M280 20 V340 M340 20 V340 M400 20 V340 M460 20 V340 M520 20 V340 M580 20 V340 M0 50 H640 M0 110 H640 M0 170 H640 M0 230 H640 M0 290 H640"/></g>
+  <g stroke="#00f0ff" stroke-width="7" fill="none" stroke-linecap="square">
+    <path d="M100 50 H280 V110 H160 V170 H100 Z"/>
+    <path d="M340 50 H520 V170 H460 V110 H340 Z"/>
+    <path d="M100 230 H220 V290 H280 V230 H400 V290 H520 V170"/>
+    <path d="M220 230 V170 H280 M400 170 V110 M460 290 V230"/>
+  </g>
+  <g fill="#00f0ff" opacity=".9"><circle cx="130" cy="80" r="5"/><circle cx="190" cy="80" r="5"/><circle cx="250" cy="80" r="5"/><circle cx="130" cy="140" r="5"/><circle cx="190" cy="200" r="5"/><circle cx="370" cy="80" r="5"/><circle cx="430" cy="80" r="5"/><circle cx="490" cy="140" r="5"/><circle cx="430" cy="260" r="5"/><circle cx="490" cy="260" r="5"/></g>
+  <path d="M300 200 A22 22 0 1 1 300 156 L300 200 Z" fill="#facc15"/>
+  <circle cx="300" cy="178" r="22" fill="#facc15" opacity=".85"/>
+  <circle cx="307" cy="172" r="2.5" fill="#080e20"/>
+  <g stroke="#8a2be2" stroke-width="2" opacity=".8"><path d="M320 178 H360 M360 178 V120 M360 120 H420"/></g>
+  <text x="28" y="42" fill="#e8edf7" font-family="monospace" font-size="18" font-weight="700" letter-spacing="3">GRID MAZE</text>
+  <text x="28" y="62" fill="#00f0ff" font-family="monospace" font-size="9" letter-spacing="2">3 LEVELS // TUNNEL WARP</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#16091b"/><stop offset="1" stop-color="#090d20"/></linearGradient>
+    <linearGradient id="slash" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#00f0ff"/><stop offset="1" stop-color="#8a2be2"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#8a2be2" stop-opacity=".45"/><stop offset="1" stop-color="#8a2be2" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <ellipse cx="330" cy="190" rx="240" ry="140" fill="url(#glow)"/>
+  <g stroke="#00f0ff" stroke-opacity=".25" stroke-width="2">
+    <path d="M20 110 H210 M40 140 H170 M500 90 H620 M480 120 H610 M60 250 H200 M470 260 H620"/>
+  </g>
+  <path d="M85 300 Q250 70 560 110" fill="none" stroke="url(#slash)" stroke-width="14" stroke-linecap="round" opacity=".85"/>
+  <path d="M95 310 Q260 90 570 125" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+  <g fill="#0b0f19" stroke="#00f0ff" stroke-width="2">
+    <path d="M285 150 l30 -22 l28 22 l8 46 l-22 12 l-8 62 h-32 l-8 -62 l-22 -12 z"/>
+    <circle cx="315" cy="120" r="13"/>
+  </g>
+  <path d="M343 168 l90 -42" stroke="#e8edf7" stroke-width="5" stroke-linecap="round"/>
+  <path d="M433 126 l-14 -8 l-2 16 z" fill="#00f0ff"/>
+  <g fill="#00f0ff"><circle cx="120" cy="70" r="2"/><circle cx="580" cy="250" r="2"/><circle cx="500" cy="300" r="1.5"/></g>
+  <text x="28" y="42" fill="#e8edf7" font-family="monospace" font-size="17" font-weight="700" letter-spacing="3">POST KNIGHT</text>
+  <text x="28" y="62" fill="#00f0ff" font-family="monospace" font-size="9" letter-spacing="2">ACTION // LUNGE &amp; BLOCK</text>
+</svg>
