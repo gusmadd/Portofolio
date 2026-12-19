@@ -3,8 +3,9 @@
     "id": 4727446,
     "title": "67_TTT: Never Late Go To School_Sakit Leher_PC",
     "slug": "ttt-never-late-go-to-school",
+    "categories": ["technical-art-ui"],
     "url": "https://paganisium.itch.io/ttt-never-late-go-to-school",
-    "description": "It’s 6:55 AM! Run, wall-run, and stomp on Furries to sneak through the school gates before they slam shut!",
+    "description": "class=\"formatted_description user_formatted\">⚠️ PLEASE DOWNLOAD OUR GAME FOR BEST EXPERIENCE\n\n\r\nYour alarm went off, but you overslept anyway! There are only a few precious minutes left before the school gates lock completely at 07:00 AM. If you&#x27;re late, it&#x27;s game over for your attendance record!\r\nTTT: Never Late Go to School is a 3D parkour platformer wrapped in an expressive, comedic Flat Cartoon / Cel-shaded art style. In this game, the city streets are no longer a peaceful commute, they are a massive, obstacle-ridden playground that you must conquer to save your school life!\n\n\r\n🎡 Theme Interpretation\r\n1. Inner Childhood Dream:\r\n\n\r\nMany students have imagined, \"What if I were a ninja who could jump across rooftops\"\r\n\n\r\n2. So Absurd It&#x27;s Cool:\r\n\n\r\nThe journey to school is absurd. Players must jump from building to building, and even pass through several annoying enemies.\r\n\n\r\n3. Meme Driven:\r\n\n\r\nPlayers play as Tung Tung Tung Sahur, who is late for school. This character is a frequent meme on social media. His enemies include Tralalelo and the Alien Cat.\r\n\n\r\n\n\r\n⚡ Key Features & Gameplay Mechanics:\r\nHigh-Octane Parkour: Run, perform risky long-jumps, wall-run across towering skyscrapers.\r\nSatisfying Stomp Mechanic: Jump and stomp on enemies&#x27; heads to knock them out while gaining a huge vertical boost to leap even higher!Tralala Gatekeeper Challenge: Face off against goofy Shark Ball groups trying their absolute best to barricade your path to school.\r\nVibrant Comic Pop Visuals: Immerse yourself in a wonky, stylized asymmetric world with thick hand-drawn outlines, bold solid colors, and a dynamic panic-inducing UI.\r\n\n\r\n🎮 Controls:\r\nW, A, S, D / Arrow Keys – Move / Sprint\r\nSpacebar – Jump / Wall Jump / Enemy Stomp (when positioned right above their heads)\r\nShift / Ctrl– Diagonal Wall Run\r\n🎯 Game Conditions:\r\nCOMPLETED: Reach and slide into the school gates safely before 07:00 AM!\r\nFAILED: Time runs out, you are officially late, and you get locked out of the school gates!\r\n<div",
     "coverUrl": "https://img.itch.zone/aW1nLzI4MjY4Nzk0LnBuZw==/315x250%23c/yH%2BpFn.png",
     "published": true,
     "publishedAt": "2026-07-03T17:56:43Z",
@@ -14,14 +15,35 @@
     ],
     "downloadsCount": 7,
     "viewsCount": 113,
-    "syncedAt": "2026-12-19T10:17:42.884Z"
+    "screenshots": [
+      "https://img.itch.zone/aW1hZ2UvNDcyNzQ0Ni8yODI2OTAzNy5wbmc=/original/EF4m2F.png",
+      "https://img.itch.zone/aW1hZ2UvNDcyNzQ0Ni8yODI2OTAzOC5wbmc=/original/ud2grg.png",
+      "https://img.itch.zone/aW1hZ2UvNDcyNzQ0Ni8yODI2OTA1My5wbmc=/original/V%2F44vD.png"
+    ],
+    "trailerUrl": "https://www.youtube.com/embed/RW8p1vei-D4",
+    "embedUrl": "https://html-classic.itch.zone/html/18194355/TTT Never Late Go To School - WEB - v0.1.1/index.html?v=1783099921",
+    "syncedAt": "2026-12-19T12:31:23.006Z",
+    "engine": "Unity / C#",
+    "role": "Technical Artist",
+    "genre": "3D Parkour",
+    "teamSize": "Team",
+    "jam": "Independent release",
+    "files": [
+      {
+        "label": "TTT Never Late Go To School v0.1.1.rar",
+        "platform": "Windows",
+        "size": 37886967,
+        "url": "assets/downloads/ttt-never-late-go-to-school/ttt-never-late-go-to-school-v0.1.1.rar"
+      }
+    ],
+    "descriptionHtml": "<p><strong>⚠️ PLEASE DOWNLOAD OUR GAME FOR BEST EXPERIENCE</strong></p>\r\n<h4><strong></strong><strong>Your alarm went off, but you overslept anyway!</strong> There are only a few precious minutes left before the school gates lock completely at 07:00 AM. If you&#x27;re late, it&#x27;s game over for your attendance record!</h4>\r\n<p><strong>TTT: Never Late Go to School</strong> is a 3D parkour platformer wrapped in an expressive, comedic <em>Flat Cartoon / Cel-shaded</em> art style. In this game, the city streets are no longer a peaceful commute, they are a massive, obstacle-ridden playground that you must conquer to save your school life!</p>\r\n<h3><strong>🎡 Theme Interpretation</strong></h3>\r\n<p><strong>1. Inner Childhood Dream:</strong>\r\n</p>\r\n<p>Many students have imagined, <em>&quot;What if I were a ninja who could jump across rooftops&quot;</em>\r\n</p>\r\n<p><strong>2. So Absurd It&#x27;s Cool:</strong>\r\n</p>\r\n<p>The journey to school is absurd. Players must jump from building to building, and even pass through several annoying enemies.\r\n</p>\r\n<p><strong>3. Meme Driven:</strong>\r\n</p>\r\n<p>Players play as Tung Tung Tung Sahur, who is late for school. This character is a frequent meme on social media. His enemies include Tralalelo and the Alien Cat.\r\n</p>\r\n<p><img src=\"https://img.itch.zone/aW1nLzI4MTgyMzUxLnBuZw==/original/YBLa0m.png\" loading=\"lazy\"><br></p>\r\n<h3><strong>⚡ Key Features &amp; Gameplay Mechanics:</strong></h3>\r\n<ul><li><strong>High-Octane Parkour:</strong> Run, perform risky long-jumps, wall-run across towering skyscrapers.\r\n</li><li><strong>Satisfying Stomp Mechanic:</strong>&nbsp;Jump and stomp on enemies&#x27; heads to knock them out while gaining a huge vertical boost to leap even higher!</li><li><strong>Tralala&nbsp;Gatekeeper Challenge:</strong> Face off against goofy Shark Ball groups trying their absolute best to barricade your path to school.\r\n</li><li><strong>Vibrant Comic Pop Visuals:</strong> Immerse yourself in a wonky, stylized asymmetric world with thick hand-drawn outlines, bold solid colors, and a dynamic panic-inducing UI.</li></ul>\r\n<p><img src=\"https://img.itch.zone/aW1nLzI4MTgyMzc5LnBuZw==/original/GpbK6H.png\" loading=\"lazy\"></p>\r\n<h3><strong>🎮 Controls:</strong></h3>\r\n<ul><li><strong>W, A, S, D / Arrow Keys</strong> – Move / Sprint\r\n</li><li><strong>Spacebar</strong> – Jump / Wall Jump / Enemy Stomp (when positioned right above their heads)\r\n</li><li><strong>Shift / Ctrl</strong>– Diagonal Wall Run</li></ul>\r\n<h3><strong>🎯 Game Conditions:</strong></h3>\r\n<ul><li><strong>COMPLETED:</strong> Reach and slide into the school gates safely before 07:00 AM!\r\n</li><li><strong>FAILED:</strong> Time runs out, you are officially late, and you get locked out of the school gates!\r\n</li></ul></div><div"
   },
   {
     "id": 4266938,
     "title": "Ayam Saurus",
     "slug": "ayam-saurus",
     "url": "https://jeanmeme.itch.io/ayam-saurus",
-    "description": "",
+    "description": "class=\"formatted_description user_formatted\">Ayam saurus is a spoiler game. 2D platformer and puzzle game\n\n\r\n\n\r\nDeveloper:\n\n\r\nNyoman Bayu Surapati - Game Designer\n\n\r\nMuchammad Fadlullah - Game Programmer\n\n\r\nNaufal Dwi Kurnia - 2D Artist\n\n\r\n\n\r\nCredit:\n\n\r\nMusic - Pixabay\n\n\r\nSound Effects - Pixabay\n\n<div",
     "coverUrl": "https://img.itch.zone/aW1nLzI1NDQyOTYwLnBuZw==/315x250%23c/gFeFJ3.png",
     "published": true,
     "publishedAt": "2026-02-06T16:39:37Z",
@@ -31,14 +53,39 @@
     ],
     "downloadsCount": 22,
     "viewsCount": 66,
-    "syncedAt": "2026-12-19T10:17:42.886Z"
+    "screenshots": [
+      "https://img.itch.zone/aW1hZ2UvNDI2NjkzOC8yNTQzMTUwOS5wbmc=/original/IqdxjI.png",
+      "https://img.itch.zone/aW1hZ2UvNDI2NjkzOC8yNTQzMTUxMC5wbmc=/original/%2BhTa0t.png",
+      "https://img.itch.zone/aW1hZ2UvNDI2NjkzOC8yNTQzMTUxMS5wbmc=/original/aXC8rv.png",
+      "https://img.itch.zone/aW1hZ2UvNDI2NjkzOC8yNTQzMTUxMy5wbmc=/original/stmjAc.png",
+      "https://img.itch.zone/aW1hZ2UvNDI2NjkzOC8yNTQzMTUxMi5wbmc=/original/QlNJBf.png",
+      "https://img.itch.zone/aW1hZ2UvNDI2NjkzOC8yNTQzMTUxNC5wbmc=/original/swO0%2BT.png",
+      "https://img.itch.zone/aW1hZ2UvNDI2NjkzOC8yNTQzMTUyOC5wbmc=/original/mpsWmU.png"
+    ],
+    "trailerUrl": "",
+    "embedUrl": "",
+    "syncedAt": "2026-12-19T12:31:23.667Z",
+    "engine": "Unity / C#",
+    "role": "Game Programmer",
+    "genre": "Arcade",
+    "teamSize": "Solo",
+    "jam": "Independent release",
+    "files": [
+      {
+        "label": "Ayam Saurus.rar",
+        "platform": "Windows",
+        "size": 33879682,
+        "url": "assets/downloads/ayam-saurus/ayam-saurus.rar"
+      }
+    ],
+    "descriptionHtml": "<p>Ayam saurus is a spoiler game. 2D platformer and puzzle game</p>\r\n<p><br></p>\r\n<p>Developer:</p>\r\n<p>Nyoman Bayu Surapati - Game Designer</p>\r\n<p>Muchammad Fadlullah - Game Programmer</p>\r\n<p>Naufal Dwi Kurnia - 2D Artist</p>\r\n<p><br></p>\r\n<p>Credit:</p>\r\n<p>Music - Pixabay</p>\r\n<p>Sound Effects - Pixabay</p></div><div"
   },
   {
     "id": 3597100,
     "title": "Boring Fish",
     "slug": "boring-fish",
     "url": "https://madpakku.itch.io/boring-fish",
-    "description": "",
+    "description": "class=\"formatted_description user_formatted\">This game teaches us to take care of our environment, by not throwing trash into the sea so that the fish are not suffering from the garbage. \n\n<div",
     "coverUrl": "https://img.itch.zone/aW1nLzIxNjk0OTkyLnBuZw==/315x250%23c/nl32MV.png",
     "published": true,
     "publishedAt": "2025-05-28T08:18:44Z",
@@ -46,14 +93,30 @@
     "platforms": [],
     "downloadsCount": 0,
     "viewsCount": 19,
-    "syncedAt": "2026-12-19T10:17:42.886Z"
+    "screenshots": [
+      "https://img.itch.zone/aW1hZ2UvMzU5NzEwMC8yMTY5NDY3OC5wbmc=/original/8VvrjZ.png",
+      "https://img.itch.zone/aW1hZ2UvMzU5NzEwMC8yMTY5NDY4MC5wbmc=/original/0DKmN%2B.png",
+      "https://img.itch.zone/aW1hZ2UvMzU5NzEwMC8yMTY5NDY3OS5wbmc=/original/1orpa2.png",
+      "https://img.itch.zone/aW1hZ2UvMzU5NzEwMC8yMTY5NDY3Ny5wbmc=/original/8uMMjf.png"
+    ],
+    "trailerUrl": "",
+    "embedUrl": "https://html-classic.itch.zone/html/14012965/index.html?v=1783920459",
+    "syncedAt": "2026-12-19T12:31:25.253Z",
+    "engine": "Unity / C#",
+    "role": "Game Programmer",
+    "genre": "Simulation",
+    "teamSize": "Solo",
+    "jam": "Independent release",
+    "files": [],
+    "descriptionHtml": "<p>This game teaches us to take care of our environment, by not throwing trash into the sea so that the fish are not suffering from the garbage. </p></div><div"
   },
   {
     "id": 5458484,
     "title": "CHROMA TOY - Njarem Studio",
     "slug": "chroma-toy-njarem-studio",
+    "categories": ["rapid-prototyping"],
     "url": "https://madpakku.itch.io/chroma-toy-njarem-studio",
-    "description": "",
+    "description": "class=\"formatted_description user_formatted\">Never try messing with a random creature you just found, or you&#x27;re gonna get eaten...\n\nMember Team: \nMuhammad Fadlullah - Programmer\nMuhammad Nur Fathoni - 2D Artist \n\nMechanic:\nAvoid the Creature and Obstacles \n\nTropical:\nSet in a lush yet perilous tropical wilderness, you must navigate through dense jungles, towering mountains, and treacherous waters teeming with lurking snakes, sharks, and natural hazards.\n\nGame Control:\n1. W / Upper Arrow to get up\n2. S / Bottom Arrow to get off\n\nCredits:\n1. Thores Demo Font - 1001 Fonts\n2. Special Elite Font - 1001 Font\n3. Death SFX by freesound_gamestudio - Pixabay\n4. Button Click SFX by Liecio\n5. Rauman SFX - Mixkit\n6. BGM Gameplay - A Person Snoring by Mollyroselee - Pixabay\n7. BGM Main Menu - Hallowen Music by Megumi Ryu - Itch.io\n\nTools:\n1. Unity\n2. Clip Studio Paint\n3. VS Code\n\n<div",
     "coverUrl": "https://img.itch.zone/aW1nLzMyOTEwOTEwLnBuZw==/315x250%23c/b8pYvW.png",
     "published": true,
     "publishedAt": "2026-11-27T11:35:33Z",
@@ -61,14 +124,30 @@
     "platforms": [],
     "downloadsCount": 0,
     "viewsCount": 81,
-    "syncedAt": "2026-12-19T10:17:42.886Z"
+    "screenshots": [
+      "https://img.itch.zone/aW1hZ2UvNTQ1ODQ4NC8zMjkxMjU1Mi5wbmc=/original/sOh3jS.png",
+      "https://img.itch.zone/aW1hZ2UvNTQ1ODQ4NC8zMjkxMjU1OC5wbmc=/original/jWypHi.png",
+      "https://img.itch.zone/aW1hZ2UvNTQ1ODQ4NC8zMjkxMjU2OS5wbmc=/original/ib5BvA.png",
+      "https://img.itch.zone/aW1hZ2UvNTQ1ODQ4NC8zMjkxMjU4MS5wbmc=/original/y0iZj5.png"
+    ],
+    "trailerUrl": "",
+    "embedUrl": "https://html-classic.itch.zone/html/20875494/index.html?v=1795797907",
+    "syncedAt": "2026-12-19T12:31:25.876Z",
+    "engine": "Unity / C#",
+    "role": "Team Collaboration",
+    "genre": "Experimental",
+    "teamSize": "Team",
+    "jam": "Independent release",
+    "files": [],
+    "descriptionHtml": "<p><strong>Never try messing with a random creature you just found, or you&#x27;re gonna get eaten...<br><br>Member Team:</strong> <br>Muhammad Fadlullah - Programmer<br>Muhammad Nur Fathoni - 2D Artist&nbsp;<br><br><strong>Mechanic:</strong><br>Avoid the Creature and Obstacles&nbsp;<br><br><strong>Tropical:</strong><br>Set in a lush yet perilous tropical wilderness, you must navigate through dense jungles, towering mountains, and treacherous waters teeming with lurking snakes, sharks, and natural hazards.<br><br><strong>Game Control:</strong><br>1. W / Upper Arrow to get up<br>2. S / Bottom Arrow to get off<br><br><strong>Credits:<br></strong>1. Thores Demo Font - 1001 Fonts<br>2. Special Elite Font - 1001 Font<br>3. Death SFX by freesound_gamestudio - Pixabay<br>4. Button Click SFX by Liecio<br>5. Rauman SFX - Mixkit<br>6. BGM Gameplay - A Person Snoring by Mollyroselee - Pixabay<br>7. BGM Main Menu - Hallowen Music by Megumi Ryu - Itch.io<br><br><strong>Tools:<br></strong>1. Unity<br>2. Clip Studio Paint<br>3. VS Code<br><br></p></div><div"
   },
   {
     "id": 4117453,
     "title": "Fillo Keep Swimming",
     "slug": "fillo-keep-swimming",
+    "categories": ["rapid-prototyping"],
     "url": "https://madpakku.itch.io/fillo-keep-swimming",
-    "description": "project for the Game Production Workshop 4 course. A game project created using the Unity engine",
+    "description": "class=\"formatted_description user_formatted\">The game is very simple. You have to avoid obstacles above and below by using the spacebar as the only control in this game.\n\n<div",
     "coverUrl": "https://img.itch.zone/aW1nLzI0NTM2ODM1LnBuZw==/315x250%23c/YQJZsu.png",
     "published": true,
     "publishedAt": "2025-12-13T16:28:08Z",
@@ -76,14 +155,26 @@
     "platforms": [],
     "downloadsCount": 0,
     "viewsCount": 17,
-    "syncedAt": "2026-12-19T10:17:42.886Z"
+    "screenshots": [
+      "https://img.itch.zone/aW1nLzI0NTM2ODM1LnBuZw==/original/%2BexKjq.png"
+    ],
+    "trailerUrl": "",
+    "embedUrl": "https://html-classic.itch.zone/html/15832092/index.html?v=1782780249",
+    "syncedAt": "2026-12-19T12:31:26.455Z",
+    "engine": "Unity / C#",
+    "role": "Game Programmer",
+    "genre": "Simulation",
+    "teamSize": "Solo",
+    "jam": "Independent release",
+    "files": [],
+    "descriptionHtml": "<p>The game is very simple. You have to avoid obstacles above and below by using the spacebar as the only control in this game.</p></div><div"
   },
   {
     "id": 5388369,
     "title": "KoMoGos! Home Together",
     "slug": "komogos",
     "url": "https://siiojann.itch.io/komogos",
-    "description": "",
+    "description": "class=\"formatted_description user_formatted\">Team ID 70 - Asam Lambung Naik - Politeknik Elektronika Negeri Surabaya\n\nKoMoGos! : Home Together\n\n\r\nTentang Game Ini\r\nTerkurung di balik jeruji kebun binatang bukanlah hidup yang diimpikan oleh Kork, Kurk, dan Kiki. Bermodal tekad bulat dan rencana yang kurang matang, tiga komodo bersaudara ini memutuskan untuk kabur dan mencari jalan pulang menuju habitat asli mereka.\n\n\r\nMasalahnya, keluar dari kandang hanyalah awal dari kekacauan. Alih-alih langsung menemui pintu keluar, langkah ceroboh mereka justru menyeret ketiganya tersesat ke berbagai sudut kebun binatang yang penuh rintangan tak terduga. Tidak ada satu pun yang boleh tertinggal mereka harus bekerja sama melewati setiap rintangan demi tujuan mereka yaitu pulang bersama!\n\n\r\nKenalan dengan Trio KoMoGos\r\nKork : Si Gendut yang suka rebahan.Kurk : Si penggerak untuk masa depan mereka.Kiki : Si kecil, polos, dan paling nekat diantara lainnya. \r\nControls\r\nA / D &mdash; Bergerak ke kiri & kananSpace &mdash; MelompatQ / E &mdash; Switch Karakter.\r\nSiap membantu Kork, Kurk, dan Kiki pulang ke alam bebas?\r\nTekan tombol Download di atas dan buktikan apakah kamu sanggup membawa ketiganya keluar tanpa meninggalkan satu rekan pun!!\n\n\r\nCredits\r\nDikembangkan oleh Team Asam Lambung Naikk\n\n\r\nGame Programmer : Nyoman Bayu SurapatiGame Programmer : Muchamad FadlullohGame Artist : M. Naufal AqilUI/UX Artist : Naufal Dwi KurniaLevel Designer : Fauzan Dharul Ramadhani\r\nAssets Credits\r\nMusic : 道に沿って Along the way - nojisumaSFX : land2 - deleted_user_10023915 (Freesound)<div",
     "coverUrl": "https://img.itch.zone/aW1nLzMzMDE5MTI1LnBuZw==/315x250%23c/9ksfym.png",
     "published": true,
     "publishedAt": "2026-11-17T14:11:08Z",
@@ -93,29 +184,39 @@
     ],
     "downloadsCount": 0,
     "viewsCount": 39,
-    "syncedAt": "2026-12-19T10:17:42.886Z"
-  },
-  {
-    "id": 3977965,
-    "title": "Last Chance",
-    "slug": "last-chance",
-    "url": "https://norifumiii.itch.io/last-chance",
-    "description": "Once a demon who dreamed of life, now a curse that dreams of death.",
-    "coverUrl": "https://img.itch.zone/aW1nLzIzNzI0MzE0LnBuZw==/315x250%23c/QB9Q2q.png",
-    "published": true,
-    "publishedAt": "2026-06-04T07:29:47Z",
-    "classification": "game",
-    "platforms": [],
-    "downloadsCount": 0,
-    "viewsCount": 9,
-    "syncedAt": "2026-12-19T10:17:42.886Z"
+    "screenshots": [
+      "https://img.itch.zone/aW1hZ2UvNTM4ODM2OS8zMzAxOTA1MC5wbmc=/original/qBmDl7.png",
+      "https://img.itch.zone/aW1hZ2UvNTM4ODM2OS8zMzAxOTA0Ni5wbmc=/original/p04Tdm.png",
+      "https://img.itch.zone/aW1hZ2UvNTM4ODM2OS8zMzAxOTA2MS5wbmc=/original/Hf0yzU.png",
+      "https://img.itch.zone/aW1hZ2UvNTM4ODM2OS8zMzAxOTA2Mi5wbmc=/original/Nn2ci3.png",
+      "https://img.itch.zone/aW1hZ2UvNTM4ODM2OS8zMzAxOTA1OS5wbmc=/original/M8hesJ.png",
+      "https://img.itch.zone/aW1hZ2UvNTM4ODM2OS8zMzAxOTA2MC5wbmc=/original/zVKiAP.png"
+    ],
+    "trailerUrl": "https://www.youtube.com/embed/4qGBa55DRjA",
+    "embedUrl": "",
+    "syncedAt": "2026-12-19T12:31:27.103Z",
+    "engine": "Unity / C#",
+    "role": "Game Programmer",
+    "genre": "Adventure",
+    "teamSize": "Team",
+    "jam": "Independent release",
+    "files": [
+      {
+        "label": "Gimersia 26.zip",
+        "platform": "Windows",
+        "size": 66100978,
+        "url": "assets/downloads/komogos/gimersia-26.zip"
+      }
+    ],
+    "descriptionHtml": "<p>Team ID 70 - Asam Lambung Naik&nbsp;- Politeknik Elektronika Negeri Surabaya<br><br><strong>KoMoGos! : Home Together</strong></p>\r\n<h3>Tentang Game Ini</h3>\r\n<p>Terkurung di balik jeruji kebun binatang bukanlah hidup yang diimpikan oleh <strong>Kork</strong>, <strong>Kurk</strong>, dan <strong>Kiki</strong>. Bermodal tekad bulat dan rencana yang kurang matang, tiga komodo bersaudara ini memutuskan untuk kabur dan mencari jalan pulang menuju habitat asli mereka.</p>\r\n<p>Masalahnya, keluar dari kandang hanyalah awal dari kekacauan. Alih-alih langsung menemui pintu keluar, langkah ceroboh mereka justru menyeret ketiganya tersesat ke berbagai sudut kebun binatang yang penuh rintangan tak terduga. Tidak ada satu pun yang boleh tertinggal mereka harus bekerja sama melewati setiap rintangan demi tujuan mereka yaitu pulang bersama!</p>\r\n<h3>Kenalan dengan Trio KoMoGos</h3>\r\n<ul><li><strong>Kork :</strong>&nbsp;Si Gendut yang suka rebahan.</li><li><strong>Kurk :</strong>&nbsp; Si penggerak untuk masa depan mereka.</li><li><strong>Kiki :</strong>&nbsp;Si kecil, polos, dan paling nekat diantara lainnya.&nbsp;</li></ul>\r\n<h3>Controls</h3>\r\n<ul><li><strong>A / D</strong> &mdash; Bergerak ke kiri &amp; kanan</li><li><strong>Space</strong> &mdash; Melompat</li><li><strong>Q / E</strong>&nbsp;&nbsp;&mdash; Switch Karakter.<strong></strong><strong></strong></li></ul>\r\n<p><strong>Siap membantu Kork, Kurk, dan Kiki pulang ke alam bebas?</strong>\r\nTekan tombol<strong>&nbsp;Download</strong> di atas dan buktikan apakah kamu sanggup membawa ketiganya keluar tanpa meninggalkan satu rekan pun!!<br></p>\r\n<h3>Credits</h3>\r\n<p>Dikembangkan oleh <strong>Team Asam Lambung Naikk</strong></p>\r\n<ul><li><strong>Game Programmer :&nbsp;</strong> Nyoman Bayu Surapati</li><li><strong>Game Programmer :&nbsp;</strong>Muchamad Fadlulloh</li><li><strong>Game Artist :&nbsp;</strong>M. Naufal Aqil</li><li><strong>UI/UX Artist&nbsp;</strong>: Naufal Dwi Kurnia</li><li><strong>Level Designer :</strong> Fauzan Dharul Ramadhani</li></ul>\r\n<h3>Assets Credits</h3>\r\n<ul><li><strong>Music :&nbsp;</strong>&nbsp;<span><strong>道に沿って Along the way -&nbsp;</strong></span><a href=\"https://pixabay.com/users/nojisuma-23737290/\" target=\"_blank\" rel=\"nofollow noopener\" referrerpolicy=\"origin\">nojisuma</a></li><li><span><strong>SFX : </strong></span><span><strong>land2 -&nbsp;</strong></span><a href=\"https://pixabay.com/users/freesound_community-46691455/\" target=\"_blank\" rel=\"nofollow noopener\" referrerpolicy=\"origin\">deleted_user_10023915 (Freesound)</a><a href=\"https://pixabay.com/users/soumages-49985424/\" target=\"_blank\" rel=\"nofollow noopener\" referrerpolicy=\"origin\"></a></li></ul></div><div"
   },
   {
     "id": 5315914,
     "title": "Object Rush",
     "slug": "object-rush",
+    "categories": ["gameplay-systems", "multiplayer-networking"],
     "url": "https://madpakku.itch.io/object-rush",
-    "description": "",
+    "description": "class=\"formatted_description user_formatted\">Sebuah game multiplayer dimana kalian tiap player akan berebut benda random yang harus kalian bawa ke base untuk mencetak skor. Mainkan dengan temanmu supaya terasa lebih seru. Game ini hanya bisa dimainkan dengan koneksi jaringan yang sama (Lokal Server).\n\nHow to Play?\nSetelah kalian mendownload file gamenya, usahakan kalian terhubung ke jaringan yang sama. \n1. Rebut benda random yang jatuh dari langit.\n2. Bawa ke base dan cetak skor.\n3. Sleding player lain untuk mencuri benda yang berhasil mereka rebut sebelum mereka bawa ke base mereka.\n\n\r\nGame Control\n- A W S D: Move\n- Space: Jump\n- Shift: Sliding Tackle\n- E: Interact Object\n\n\r\nNote: Game ini masih tahap prototipe, saat ini kami masih berusaha untuk mengembangkan game ini hingga kedepannya.\n\n\r\nUpdate yang akan ditambahkan:\n1. Asset baru\n2. Skill baru\n3. UI baru\n4. Level baru\n\n<div",
     "coverUrl": null,
     "published": true,
     "publishedAt": "2026-11-07T14:32:24Z",
@@ -125,14 +226,32 @@
     ],
     "downloadsCount": 0,
     "viewsCount": 2,
-    "syncedAt": "2026-12-19T10:17:42.886Z"
+    "screenshots": [],
+    "trailerUrl": "",
+    "embedUrl": "",
+    "syncedAt": "2026-12-19T12:31:27.625Z",
+    "engine": "Unity / C#",
+    "role": "Game Programmer",
+    "genre": "3D Multiplayer",
+    "teamSize": "Team",
+    "jam": "Independent release",
+    "files": [
+      {
+        "label": "Object Rush.rar",
+        "platform": "Windows",
+        "size": 49048967,
+        "url": "assets/downloads/object-rush/object-rush.rar"
+      }
+    ],
+    "descriptionHtml": "<p>Sebuah game multiplayer dimana kalian tiap player akan berebut benda random yang harus kalian bawa ke base untuk mencetak skor. Mainkan dengan temanmu supaya terasa lebih seru. Game ini hanya bisa dimainkan dengan koneksi jaringan yang sama (Lokal Server).<br><br><strong>How to Play?</strong><br>Setelah kalian mendownload file gamenya, usahakan kalian terhubung ke jaringan yang sama. <br>1. Rebut benda random yang jatuh dari langit.<br>2. Bawa ke base dan cetak skor.<br>3. Sleding player lain untuk mencuri benda&nbsp;yang berhasil mereka rebut sebelum mereka bawa ke base mereka.<br></p>\r\n<p><strong>Game Control</strong><br>-&nbsp;A W S D: Move<br>- Space: Jump<br>- Shift: Sliding Tackle<br>- E: Interact Object</p>\r\n<p><strong>Note:</strong> Game ini masih tahap prototipe, saat ini kami masih berusaha untuk mengembangkan game ini hingga kedepannya.</p>\r\n<p><strong>Update yang akan ditambahkan:</strong><br>1. Asset baru<br>2. Skill baru<br>3. UI baru<br>4. Level baru</p></div><div"
   },
   {
     "id": 4041439,
     "title": "Pak-Mad",
     "slug": "pak-mad",
+    "categories": ["rapid-prototyping"],
     "url": "https://madpakku.itch.io/pak-mad",
-    "description": "Accompany Mad, an Astronaut in the wilds of space running from a swarming Ghosts.",
+    "description": "class=\"formatted_description user_formatted\">Sebuah game yang ATM dari game Pac-Man yang kemudian kita sedikit ubah dari segi mekanik dan visualnya. namun untuk core loop dan goals masih tetep seperti game Pac-Man\n\nControl:\r\n ↑ (up), ↓ (down), ← (left), and → (right) for movement.\n\n\r\nM, N, & B to use Support Items\n\n\r\n\n<div",
     "coverUrl": "https://img.itch.zone/aW1nLzI0MTg5MTQ3LnBuZw==/315x250%23c/JGOeCG.png",
     "published": true,
     "publishedAt": "2025-11-17T05:41:01Z",
@@ -140,14 +259,26 @@
     "platforms": [],
     "downloadsCount": 3,
     "viewsCount": 33,
-    "syncedAt": "2026-12-19T10:17:42.886Z"
+    "screenshots": [
+      "https://img.itch.zone/aW1nLzI0MTg5MTQ3LnBuZw==/original/MOB5ZZ.png"
+    ],
+    "trailerUrl": "https://www.youtube.com/embed/Wj4OdOLshus",
+    "embedUrl": "https://html-classic.itch.zone/html/15672903/index.html?v=1782802404",
+    "syncedAt": "2026-12-19T12:31:28.114Z",
+    "engine": "Unity / C#",
+    "role": "Game Programmer",
+    "genre": "Action",
+    "teamSize": "Solo",
+    "jam": "Independent release",
+    "files": [],
+    "descriptionHtml": "<h4><strong>Sebuah game yang ATM dari game Pac-Man yang kemudian kita sedikit ubah dari segi mekanik dan visualnya. namun untuk core loop dan goals masih tetep seperti game Pac-Man</strong><br><br><br><br>Control:</h4>\r\n<p>&nbsp;<strong>↑</strong> (up), <strong>↓</strong> (down), <strong>←</strong> (left), and <strong>→</strong> (right)&nbsp;for movement.</p>\r\n<p>M, N, &amp; B to use&nbsp;Support Items</p>\r\n<p></p></div><div"
   },
   {
     "id": 5399258,
     "title": "POSTING",
     "slug": "posting",
     "url": "https://chrysveil.itch.io/posting",
-    "description": "",
+    "description": "class=\"formatted_description user_formatted\">\n\n\r\n\n\r\nOverview\r\nDi masa depan, kendaraan terbang adalah hal yang biasa di kota ini. Kamu, sebagai salah satu warganya, sudah terbiasa melihat mobil dan kendaraan melayang di langit setiap hari. Kamu bekerja sebagai kurir paket yang mengantar kiriman ke rumah-rumah warga, seperti tukang pos zaman dulu, tapi dengan teknologi masa depan.\n\n\r\nNamun ada masalah baru. Burung-burung di kota ini bermutasi menjadi monster dan menyerang warga. Setiap pengantaran kini berbahaya, jadi kamu harus siap bertarung untuk melindungi diri dan paketmu.\n\n\r\nGameplay\r\nKlik tombol aksi di bagian bawah layar sesuai situasi:\n\n\r\nBertahan: gunakan shield untuk menahan serangan musuh.Menyerang: gunakan skill menyerang untuk mengalahkan musuh.\r\nKamu harus memilih aksi yang tepat di saat yang tepat, karena salah memilih bisa merugikanmu.\n\n\r\nGame ini dibuat untuk Gamejam DINAMIK 21 dengan tema “Less is More, More is Worse”.\n\n\r\nImplementasi Tema\r\n“Less is More”: semakin sedikit paket yang dibawa, semakin ringan dan aman perjalananmu, sehingga kamu lebih mudah bertahan dan menyerang. (Sesuaikan dengan mekanik aslinya.)“More is Worse”: player punya batas kapasitas. Kalau player mencoba mengambil paket melebihi kapasitas, hal buruk akan terjadi padanya.\r\nTeam Member:\r\nNo.NameRole1.\nRengga Danar Abdillah2D Artist, Character Design, Tech Art2.Muhammad FadlullahProgrammer3.Reyhan RamadhanProgrammer4.Fauzan Dharul Ramadhani2D Artist, UI Design5.Muhammad Nur Fathoni 2D Artist, Environment Design\r\n\n<div",
     "coverUrl": "https://img.itch.zone/aW1nLzMyNTM2ODI0LnBuZw==/315x250%23c/m052Ml.png",
     "published": true,
     "publishedAt": "2026-11-19T07:29:57Z",
@@ -157,14 +288,36 @@
     ],
     "downloadsCount": 5,
     "viewsCount": 87,
-    "syncedAt": "2026-12-19T10:17:42.886Z"
+    "screenshots": [
+      "https://img.itch.zone/aW1hZ2UvNTM5OTI1OC8zMjUzNjE2Ny5wbmc=/original/7Ngry4.png",
+      "https://img.itch.zone/aW1hZ2UvNTM5OTI1OC8zMjUzNjE2Ni5wbmc=/original/F85s9M.png",
+      "https://img.itch.zone/aW1hZ2UvNTM5OTI1OC8zMjUzNjE2OC5wbmc=/original/yk8gfP.png",
+      "https://img.itch.zone/aW1hZ2UvNTM5OTI1OC8zMjUzNjE2NS5wbmc=/original/K3mLQg.png"
+    ],
+    "trailerUrl": "",
+    "embedUrl": "https://html-classic.itch.zone/html/20665908/index.html?v=1795105242",
+    "syncedAt": "2026-12-19T12:31:28.748Z",
+    "engine": "Unity / C#",
+    "role": "Game Programmer",
+    "genre": "Arcade",
+    "teamSize": "Solo",
+    "jam": "Independent release",
+    "files": [
+      {
+        "label": "Posting-Windows.rar",
+        "platform": "Windows",
+        "size": 31864571,
+        "url": "assets/downloads/posting/posting-windows.rar"
+      }
+    ],
+    "descriptionHtml": "<p class=\"text-center\"><img src=\"https://img.itch.zone/aW1nLzMyNTMyNDk5LnBuZw==/original/4Ry4UM.png\" loading=\"lazy\"></p>\r\n<p></p>\r\n<h3>Overview</h3>\r\n<p>Di masa depan, kendaraan terbang adalah hal yang biasa di kota ini. Kamu, sebagai salah satu warganya, sudah terbiasa melihat mobil dan kendaraan melayang di langit setiap hari. Kamu bekerja sebagai kurir paket yang mengantar kiriman ke rumah-rumah warga, seperti tukang pos zaman dulu, tapi dengan teknologi masa depan.</p>\r\n<p>Namun ada masalah baru. Burung-burung di kota ini bermutasi menjadi monster dan menyerang warga. Setiap pengantaran kini berbahaya, jadi kamu harus siap bertarung untuk melindungi diri dan paketmu.</p>\r\n<h3>Gameplay</h3>\r\n<p>Klik tombol aksi di bagian bawah layar sesuai situasi:</p>\r\n<ul><li><strong>Bertahan:</strong> gunakan <em>shield</em> untuk menahan serangan musuh.</li><li><strong>Menyerang:</strong> gunakan <em>skill menyerang</em> untuk mengalahkan musuh.</li></ul>\r\n<p>Kamu harus memilih aksi yang tepat di saat yang tepat, karena salah memilih bisa merugikanmu.</p>\r\n<p>Game ini dibuat untuk Gamejam DINAMIK 21 dengan tema <strong>“Less is More, More is Worse”</strong>.</p>\r\n<h3>Implementasi Tema</h3>\r\n<ol><li><strong>“Less is More”</strong>: semakin sedikit paket yang dibawa, semakin ringan dan aman perjalananmu, sehingga kamu lebih mudah bertahan dan menyerang. <em>(Sesuaikan dengan mekanik aslinya.)</em></li><li><strong>“More is Worse”</strong>: player punya batas kapasitas. Kalau player mencoba mengambil paket melebihi kapasitas, hal buruk akan terjadi padanya.</li></ol>\r\n<h3>Team Member:</h3>\r\n<table><tbody><tr><td><strong>No.</strong></td><td><strong>Name</strong></td><td><strong>Role</strong></td></tr><tr><td>1.<br></td><td>Rengga Danar Abdillah</td><td>2D Artist, Character Design,&nbsp;Tech Art</td></tr><tr><td>2.</td><td>Muhammad Fadlullah</td><td>Programmer</td></tr><tr><td>3.</td><td>Reyhan Ramadhan</td><td>Programmer</td></tr><tr><td>4.</td><td>Fauzan Dharul Ramadhani</td><td>2D Artist, UI Design</td></tr><tr><td>5.</td><td>Muhammad Nur Fathoni&nbsp;</td><td>2D Artist, Environment Design</td></tr></tbody></table>\r\n<p><span></span></p></div><div"
   },
   {
     "id": 4364342,
     "title": "Reckless Order",
     "slug": "reckless-order",
     "url": "https://viscated.itch.io/reckless-order",
-    "description": "Help Mr. Pickle to order what he wants and avoid getting caught",
+    "description": "class=\"formatted_description user_formatted\">This game is still on development.\n\n\r\n\n\r\n&#x27;Help Mr. Pickle to get what he wants and avoid getting caught by its pet sitter!&#x27; \n\n\r\n\n\r\nMr. Pickle was left in the care of his owner&#x27;s friend while they went away on a month-long vacation. At first, life seemed perfectly fine. Regular meals and a comfortable place to stay. But as the days passed, his caretaker, Big Sis, started paying less attention to him. \n\n\r\nTired of being ignored and determined to get the treats and toys he deserves, Mr. Pickle takes matters into his own paws. By secretly using Big Sis&#x27;s computer, he sneaks onto online shopping websites to order his favorite foods and toys. However, one wrong move could expose his mischievous plan. \n\n\r\nIn this stealthy simulation game, players must help Mr. Pickle fulfill his wishes by purchasing the correct items requested in each task without getting caught by Big Sis! \n\n\r\n\n\r\n\r\nTitle : Reckless Order\nGenre : point-and-click, 2D, stealth, cats\nPlatform : PC (Windows)\nPrice : Free / Name Your Own Price\nRelease Date : December 2026\nLanguage : English\n\n\r\nEngine : Unity 2022.3.47f1\nDeveloper : Maw-Do-It\nTeam Size : 8 Members\n\n\r\nControl : Right Mouse Click\n\n\r\n\n\r\nMeet our team members!\n\n\r\nMad as Lead Programmer\r\nIbenuh as Tech Artist and Sound Composer\r\nHendrik as Programmer\r\nAulia as Concept and Lineart Artist\r\nNesya as Sound Engineer\r\nLinda as Color Artist\r\nFathoni as Animator and Clean up Artist\r\nSultan as UI Artist \r\n\n\r\nmawdo.it@gmail.com\n\n\r\n\n<div",
     "coverUrl": "https://img.itch.zone/aW1nLzI3NjUxNjIxLnBuZw==/315x250%23c/KGrEPG.png",
     "published": true,
     "publishedAt": "2026-03-10T09:46:04Z",
@@ -174,14 +327,37 @@
     ],
     "downloadsCount": 13,
     "viewsCount": 67,
-    "syncedAt": "2026-12-19T10:17:42.886Z"
+    "screenshots": [
+      "https://img.itch.zone/aW1hZ2UvNDM2NDM0Mi8yNzc5MjM2OC5wbmc=/original/%2BcuaBX.png",
+      "https://img.itch.zone/aW1hZ2UvNDM2NDM0Mi8yNzc5MjM3OS5wbmc=/original/SlG4HH.png",
+      "https://img.itch.zone/aW1hZ2UvNDM2NDM0Mi8yNzgwMjE2NS5wbmc=/original/ofkMqk.png",
+      "https://img.itch.zone/aW1hZ2UvNDM2NDM0Mi8yNzgwMjE2NC5wbmc=/original/ghE3wd.png"
+    ],
+    "trailerUrl": "",
+    "embedUrl": "https://html-classic.itch.zone/html/20196557/index.html?v=1793509237",
+    "syncedAt": "2026-12-19T12:31:29.577Z",
+    "engine": "Unity / C#",
+    "role": "Game Programmer",
+    "genre": "Simulation",
+    "teamSize": "Solo",
+    "jam": "Independent release",
+    "files": [
+      {
+        "label": "Recless Order.zip",
+        "platform": "Windows",
+        "size": 24357898,
+        "url": "assets/downloads/reckless-order/recless-order.zip"
+      }
+    ],
+    "descriptionHtml": "<p class=\"text-center\"><em><strong>This game is still on development.</strong></em></p>\r\n<p><em><img src=\"https://img.itch.zone/aW1nLzI3NzkzNDM1LnBuZw==/original/08FOWR.png\" loading=\"lazy\"></em></p>\r\n<p class=\"text-center\"><em>&#x27;Help Mr. Pickle to get what he wants and avoid getting caught by its pet sitter!&#x27;&nbsp;</em></p>\r\n<p><img src=\"https://img.itch.zone/aW1nLzI3NzkyOTc1LnBuZw==/original/jN0f26.png\" loading=\"lazy\"></p>\r\n<p>Mr. Pickle was left in the care of his owner&#x27;s friend while they went away on a month-long vacation. At first, life seemed perfectly fine. Regular meals and a comfortable place to stay. But as the days passed, his caretaker, Big Sis, started paying less attention to him.&nbsp;</p>\r\n<p>Tired of being ignored and determined to get the treats and toys he deserves, Mr. Pickle takes matters into his own paws. By secretly using Big Sis&#x27;s computer, he sneaks onto online shopping websites to order his favorite foods and toys. However, one wrong move could expose his mischievous plan.&nbsp;</p>\r\n<p>In this stealthy simulation game, players must help Mr. Pickle fulfill his wishes by purchasing the correct items requested in each task without getting caught by Big Sis!&nbsp;</p>\r\n<p><img src=\"https://img.itch.zone/aW1nLzI3NzkzMDU3LnBuZw==/original/ORij4M.png\" loading=\"lazy\"><br></p>\r\n<figure><img style=\"color: inherit; font-size: inherit\" src=\"https://img.itch.zone/aW1nLzI3NzkyOTc3LnBuZw==/original/VnkhtM.png\" loading=\"lazy\"></figure>\r\n<p>Title : Reckless Order<br>Genre : point-and-click, 2D, stealth, cats<br>Platform : PC (Windows)<br>Price : Free / Name Your Own Price<br>Release Date : December 2026<br>Language : English</p>\r\n<p>Engine :&nbsp;Unity 2022.3.47f1<br>Developer : Maw-Do-It<br>Team Size : 8 Members<br></p>\r\n<p>Control : Right Mouse Click</p>\r\n<p><img src=\"https://img.itch.zone/aW1nLzI3ODAxOTI4LnBuZw==/original/dFhtQp.png\" loading=\"lazy\"></p>\r\n<p>Meet our team members!</p>\r\n<ul><li><a href=\"https://madpakku.itch.io/\">Mad</a> as Lead Programmer\r\n</li><li><a href=\"https://ibenuh.itch.io/\">Ibenuh</a>&nbsp;as Tech Artist and Sound Composer\r\n</li><li><a href=\"https://exceef.itch.io/\">Hendrik</a> as Programmer\r\n</li><li><a href=\"https://viscated.itch.io/\">Aulia</a> as Concept and Lineart Artist\r\n</li><li><a href=\"https://itch.io/profile/norifumiii\">Nesya</a> as Sound Engineer\r\n</li><li><a href=\"https://takenbypeace.itch.io/\">Linda</a>&nbsp;as Color Artist\r\n</li><li><a href=\"https://zevoraa.itch.io/\">Fathoni</a> as Animator and Clean up Artist\r\n</li><li><a href=\"https://sultanfajar.itch.io/\">Sultan</a> as UI Artist&nbsp;</li></ul>\r\n<p><img src=\"https://img.itch.zone/aW1nLzI3NzkyOTgzLnBuZw==/original/AmcgTJ.png\" loading=\"lazy\"><br></p>\r\n<p><strong>mawdo.it@gmail.com<br></strong></p>\r\n<p><img src=\"https://img.itch.zone/aW1nLzI3ODAxOTY2LnBuZw==/original/CA%2Ft0b.png\" loading=\"lazy\"></p></div><div"
   },
   {
     "id": 5530730,
     "title": "Sekali lagi, sumpah!",
     "slug": "sekali-lagi-sumpah",
+    "categories": ["gameplay-systems"],
     "url": "https://madpakku.itch.io/sekali-lagi-sumpah",
-    "description": "Collect them all, risk it all, win it all",
+    "description": "class=\"formatted_description user_formatted\">\r\n \r\n\r\n 1. About Game\r\n \r\n \r\n Pernah nggak sih kamu beli jajan terus menemukan hadiah di dalamnya?\r\n Rasanya pasti senang, apalagi kalau hadiahnya menarik! Tapi, setelah itu\r\n muncul rasa penasaran, \"Kalau beli satu lagi, kira-kira dapat hadiah\r\n apa, ya? Siapa tahu hoki dan dapat hadiah utama!\"\r\n \n\n\r\n \r\n Sekali lagi, Sumpah! adalah game kasual yang terinspirasi dari\r\n pengalaman membeli jajanan berhadiah di warung. Dengan uang jajan yang\r\n kamu punya, belilah berbagai snack kemasan dan minuman cup untuk\r\n mendapatkan hadiah-hadiah menarik. Kumpulkan semuanya, lengkapi\r\n koleksimu, lalu tukarkan dengan Golden Ticket demi satu kesempatan\r\n untuk memenangkan perjalanan ke Eropa!\r\n \n\n\r\n \r\n Siapa tahu kali ini keberuntungan sedang berpihak padamu~\r\n \n\n\r\n \r\n 2. How to Play\r\n \r\n \r\n \r\n Beli jajanan di warung menggunakan uang jajan yang kamu miliki.\r\n \r\n \r\n Buka kemasan dan temukan hadiahnya! Kamu bisa mendapatkan berbagai hadiah, mulai dari uang hingga barang koleksi.\r\n \r\n \r\n Kumpulkan collectible items dan tukarkan dengan Golden Ticket untuk mendapatkan kesempatan mengikuti undian Grand Prize berupa perjalanan ke Eropa!\r\n \r\n \r\n Ayo, raih Grand Prize impianmu!\r\n (Psst... Tapi ingat, jangan sampai kamu kehabisan uang jajan!)\r\n \r\n \r\n \r\n 3. Team & Members\r\n \r\n \r\n Team Name: Kelompok Tugas Akhir\n\n\r\n Team Members:\r\n \r\n Muchamad Fadlulloh &mdash; Programmer\r\n Marvel Ahya Fahlevi &mdash; UI\r\n Muhammad Nur Fathoni &mdash; 2D Artist\r\n Nesya Norifumi &mdash; 2D Artist\r\n \r\n \r\n \r\n 4. Asset Credits\r\n \r\n Daftar aset eksternal yang digunakan dalam game\n\n\r\n \r\n \r\n \r\n Asset\r\n Creator\r\n \r\n \r\n Pixabay Music\r\n \r\n u_e3tx6zaub6,\r\n andriih\r\n \r\n \r\n \r\n Pixabay SFX\r\n \r\n ricniclas (Freesound),\r\n Modestas123123,\r\n Henaway (Freesound),\r\n siteflight (Freesound),\r\n Universfield,\r\n freesound_gamestudio,\r\n Vadim_Makes_Sound,\r\n Mr. Fritz (Freesound),\r\n higuytwo,\r\n neilsher (Freesound),\r\nu_l5xum8z250,\r\nSoundReality,\r\nDheerajakaM4JOR\r\n \r\n \r\n \r\n \r\n \r\n<div",
     "coverUrl": "https://img.itch.zone/aW1nLzMzNDAwMzc0LnBuZw==/315x250%23c/y5ER9V.png",
     "published": true,
     "publishedAt": "2026-12-06T09:55:52Z",
@@ -189,74 +365,59 @@
     "platforms": [],
     "downloadsCount": 2,
     "viewsCount": 89,
-    "syncedAt": "2026-12-19T10:17:42.886Z"
-  },
-  {
-    "id": 4662654,
-    "title": "Shooterr eahhhh",
-    "slug": "shooterr-eahhhh",
-    "url": "https://madpakku.itch.io/shooterr-eahhhh",
-    "description": "",
-    "coverUrl": null,
-    "published": true,
-    "publishedAt": "2026-06-10T12:31:54Z",
-    "classification": "game",
-    "platforms": [],
-    "downloadsCount": 0,
-    "viewsCount": 1,
-    "syncedAt": "2026-12-19T10:17:42.886Z"
-  },
-  {
-    "id": 3834193,
-    "title": "SokoBan - ATP",
-    "slug": "sokoban-atp",
-    "url": "https://madpakku.itch.io/sokoban-atp",
-    "description": "",
-    "coverUrl": "https://img.itch.zone/aW1nLzIyODY2NzM1LnBuZw==/315x250%23c/5o4u%2BM.png",
-    "published": true,
-    "publishedAt": "2025-08-24T09:09:23Z",
-    "classification": "game",
-    "platforms": [],
-    "downloadsCount": 0,
-    "viewsCount": 19,
-    "syncedAt": "2026-12-19T10:17:42.886Z"
-  },
-  {
-    "id": 4584535,
-    "title": "Spesjam",
-    "slug": "spacejam",
-    "url": "https://madpakku.itch.io/spacejam",
-    "description": "",
-    "coverUrl": null,
-    "published": true,
-    "publishedAt": "2026-05-17T14:19:40Z",
-    "classification": "game",
-    "platforms": [],
-    "downloadsCount": 0,
-    "viewsCount": 10,
-    "syncedAt": "2026-12-19T10:17:42.886Z"
+    "screenshots": [
+      "https://img.itch.zone/aW1hZ2UvNTUzMDczMC8zMzQwODg5NS5wbmc=/original/wvR4JW.png",
+      "https://img.itch.zone/aW1hZ2UvNTUzMDczMC8zMzQxMDY5Ni5wbmc=/original/GSIFjI.png",
+      "https://img.itch.zone/aW1hZ2UvNTUzMDczMC8zMzQxMDc5MC5qcGVn/original/PIV9Kw.jpeg"
+    ],
+    "trailerUrl": "https://www.youtube.com/embed/_3E7x2HTuwg",
+    "embedUrl": "https://html-classic.itch.zone/html/21153795/index.html?v=1796574074",
+    "syncedAt": "2026-12-19T12:31:30.396Z",
+    "engine": "Unity / C#",
+    "role": "Game Programmer",
+    "genre": "Arcade",
+    "teamSize": "Solo",
+    "jam": "Independent release",
+    "files": [],
+    "descriptionHtml": "<div style=\"max-width: 850px; margin: auto; background-color: #285a37; padding: 25px; color: #304e40\">\r\n  <div style=\"background-color: #feeedc; padding: 30px\">\r\n<h2 style=\"color: #285a37; padding-bottom: 7px\">\r\n      1. About Game\r\n    </h2>\r\n    <p>\r\n      Pernah nggak sih kamu beli jajan terus menemukan hadiah di dalamnya?\r\n      Rasanya pasti senang, apalagi kalau hadiahnya menarik! Tapi, setelah itu\r\n      muncul rasa penasaran, <em>&quot;Kalau beli satu lagi, kira-kira dapat hadiah\r\n      apa, ya? Siapa tahu hoki dan dapat hadiah utama!&quot;</em>\r\n    </p>\r\n    <p>\r\n      <strong>Sekali lagi, Sumpah!</strong> adalah game kasual yang terinspirasi dari\r\n      pengalaman membeli jajanan berhadiah di warung. Dengan uang jajan yang\r\n      kamu punya, belilah berbagai snack kemasan dan minuman cup untuk\r\n      mendapatkan hadiah-hadiah menarik. Kumpulkan semuanya, lengkapi\r\n      koleksimu, lalu tukarkan dengan Golden Ticket demi satu kesempatan\r\n      untuk memenangkan <strong>perjalanan ke Eropa!</strong>\r\n    </p>\r\n    <p>\r\n      Siapa tahu kali ini keberuntungan sedang berpihak padamu~\r\n    </p>\r\n    <h2 style=\"color: #285a37; padding-bottom: 7px\">\r\n      2. How to Play\r\n    </h2>\r\n    <ol style=\"padding-left: 25px\">\r\n      <li style=\"margin-bottom: 10px\">\r\n        <strong>Beli jajanan di warung</strong> menggunakan uang jajan yang kamu miliki.\r\n      </li>\r\n      <li style=\"margin-bottom: 10px\">\r\n        <strong>Buka kemasan dan temukan hadiahnya!</strong> Kamu bisa mendapatkan berbagai hadiah, mulai dari uang hingga barang koleksi.\r\n      </li>\r\n      <li style=\"margin-bottom: 10px\">\r\n        <strong>Kumpulkan collectible items dan tukarkan dengan Golden Ticket</strong> untuk mendapatkan kesempatan mengikuti undian Grand Prize berupa perjalanan ke Eropa!\r\n      </li>\r\n      <li>\r\n        <strong>Ayo, raih Grand Prize impianmu!</strong>\r\n        <em>(Psst... Tapi ingat, jangan sampai kamu kehabisan uang jajan!)</em>\r\n      </li>\r\n    </ol>\r\n    <h2 style=\"color: #285a37; padding-bottom: 7px\">\r\n      3. Team &amp; Members\r\n    </h2>\r\n    <div style=\"background-color: #f8e5cc; padding: 15px 18px\">\r\n      <p style=\"margin-top: 0\"><strong>Team Name:</strong> Kelompok Tugas Akhir</p>\r\n      <strong>Team Members:</strong>\r\n      <ul style=\"margin-bottom: 0\">\r\n        <li>Muchamad Fadlulloh &mdash; Programmer</li>\r\n        <li>Marvel Ahya Fahlevi &mdash; UI</li>\r\n        <li>Muhammad Nur Fathoni &mdash; 2D Artist</li>\r\n        <li>Nesya Norifumi &mdash; 2D Artist</li>\r\n      </ul>\r\n    </div>\r\n    <h2 style=\"color: #285a37; padding-bottom: 7px\">\r\n      4. Asset Credits\r\n    </h2>\r\n    <p>Daftar aset eksternal yang digunakan dalam game</p>\r\n    <div style=\"\">\r\n      <table style=\"width: 100%; background-color: #f8e5cc\">\r\n        <tbody><tr style=\"background-color: #285a37; color: #feeedc\">\r\n          <th style=\"padding: 12px; border: 1px solid #285a37; text-align: left\">Asset</th>\r\n          <th style=\"padding: 12px; border: 1px solid #285a37; text-align: left\">Creator</th>\r\n        </tr>\r\n        <tr>\r\n          <td style=\"padding: 12px; border: 1px solid #285a37\"><strong>Pixabay Music</strong></td>\r\n          <td style=\"padding: 12px; border: 1px solid #285a37\">\r\n            <a style=\"color: #d4aa00\" href=\"https://pixabay.com/users/u_e3tx6zaub6-50441360/\" rel=\"nofollow noopener\" referrerpolicy=\"origin\">u_e3tx6zaub6</a>,\r\n            <a style=\"color: #d4aa00\" href=\"https://pixabay.com/users/andriih-56549121/\" rel=\"nofollow noopener\" referrerpolicy=\"origin\">andriih</a>\r\n          </td>\r\n        </tr>\r\n        <tr>\r\n          <td style=\"padding: 12px; border: 1px solid #285a37\"><strong>Pixabay SFX</strong></td>\r\n          <td style=\"padding: 12px; border: 1px solid #285a37\">\r\n            <a style=\"color: #d4aa00\" href=\"https://pixabay.com/users/freesound_community-46691455/\" rel=\"nofollow noopener\" referrerpolicy=\"origin\">ricniclas (Freesound)</a>,\r\n            <a style=\"color: #d4aa00\" href=\"https://pixabay.com/users/modestas123123-7879278/\" rel=\"nofollow noopener\" referrerpolicy=\"origin\">Modestas123123</a>,\r\n            <a style=\"color: #d4aa00\" href=\"https://pixabay.com/users/freesound_community-46691455/\" rel=\"nofollow noopener\" referrerpolicy=\"origin\">Henaway (Freesound)</a>,\r\n            <a style=\"color: #d4aa00\" href=\"https://pixabay.com/users/freesound_community-46691455/\" rel=\"nofollow noopener\" referrerpolicy=\"origin\">siteflight (Freesound)</a>,\r\n            <a style=\"color: #d4aa00\" href=\"https://pixabay.com/users/universfield-28281460/\" rel=\"nofollow noopener\" referrerpolicy=\"origin\">Universfield</a>,\r\n            <a style=\"color: #d4aa00\" href=\"https://pixabay.com/users/freesound_gamestudio-49769582/\" rel=\"nofollow noopener\" referrerpolicy=\"origin\">freesound_gamestudio</a>,\r\n            <a style=\"color: #d4aa00\" href=\"https://pixabay.com/users/vadim_makes_sound-54823268/\" rel=\"nofollow noopener\" referrerpolicy=\"origin\">Vadim_Makes_Sound</a>,\r\n            <a style=\"color: #d4aa00\" href=\"https://pixabay.com/users/freesound_community-46691455/\" rel=\"nofollow noopener\" referrerpolicy=\"origin\">Mr. Fritz (Freesound)</a>,\r\n            <a style=\"color: #d4aa00\" href=\"https://pixabay.com/users/higuytwo-57068580/\" rel=\"nofollow noopener\" referrerpolicy=\"origin\">higuytwo</a>,\r\n <a style=\"color: #d4aa00\" href=\"https://pixabay.com/sound-effects/film-special-effects-knife-draw-48223/\" rel=\"nofollow noopener\" referrerpolicy=\"origin\">neilsher (Freesound)</a>,\r\n<a style=\"color: #d4aa00\" href=\"https://pixabay.com/sound-effects/film-special-effects-losing-horn-313723/\" rel=\"nofollow noopener\" referrerpolicy=\"origin\">u_l5xum8z250</a>,\r\n<a style=\"color: #d4aa00\" href=\"https://pixabay.com/sound-effects/film-special-effects-metal-door-slam-172172/\" rel=\"nofollow noopener\" referrerpolicy=\"origin\">SoundReality</a>,\r\n<a style=\"color: #d4aa00\" href=\"https://pixabay.com/sound-effects/film-special-effects-swoosh-sound-effect-for-fight-scenes-or-transitions-2-149890/\" rel=\"nofollow noopener\" referrerpolicy=\"origin\">DheerajakaM4JOR</a>\r\n         </td>\r\n        </tr>\r\n      </tbody></table>\r\n    </div>\r\n  </div>\r\n</div></div><div"
   },
   {
     "id": 5665260,
     "title": "Symboled",
     "slug": "symboled",
+    "categories": ["gameplay-systems", "technical-art-ui"],
     "url": "https://madpakku.itch.io/symboled",
-    "description": "",
+    "description": "class=\"formatted_description user_formatted\">\r\n \r\n \r\n SYMBOLED\r\n A Minimalist 2D Precision Platformer\n\n\r\n \r\n No Walking\r\n Instant Respawn\r\n 3 Rounds • 18 Stages\r\n \n\n\r\n \r\n \r\n \r\n Tentang Game\r\n \r\n Symboled adalah game 2D minimalist action-platformer yang berlatar di ruang koordinat matematika abstrak. Tidak ada kemampuan berjalan datar maupun bertarung&mdash;kendalikan π (Pi) dengan lompatan membusur yang presisi, hindari jebakan geometris, dan capai portal θ (Theta) di setiap level!\r\n \n\n\r\n \r\n \r\n \r\n Kontrol (Hanya 2 Tombol!)\r\n \r\n \r\n A / ← Panah Kiri\r\n Melompat membusur ke arah Kiri-Atas\r\n \r\n \r\n D / → Panah Kanan\r\n Melompat membusur ke arah Kanan-Atas\r\n \r\n \r\n \r\n- Tanpa tombol berjalan atau lompat terpisah. Gunakan ritme dan ketepatan arah untuk menguasai setiap pijakan!\r\n \n\n\r\n \r\n \r\n \r\n Elemen & Simbol Matematika\r\n \r\n \r\n \r\n Simbol\r\n Nama Objek\r\n Fungsi\r\n \r\n \r\n \r\n \r\n π\r\n Player (Pi)\r\n Karakter utama yang dikendalikan pemain.\r\n \r\n \r\n θ\r\n Portal Finish (Theta)\r\n Gerbang tujuan akhir untuk lanjut ke level berikutnya.\r\n \r\n \r\n λ\r\n Checkpoint (Lambda)\r\n Menyimpan posisi respawn secara otomatis.\r\n \r\n \r\n −\r\n Platform (Minus)\r\n Pijakan utama (statis maupun bergerak).\r\n \r\n \r\n +\r\n Rotating / Bounce\r\n Platform berputar atau memantulkan karakter ke atas.\r\n \r\n \r\n √\r\n Disappearing\r\n Platform rapuh yang menghilang sesaat setelah diinjak.\r\n \r\n \r\n ×\r\n Saw-blade Hazard\r\n Gerigi berputar merah neon yang memicu respawn.\r\n \r\n \r\n α\r\n Patrol Enemy (Alpha)\r\n Musuh darat yang berpatroli bolak-balik di platform.\r\n \r\n \r\n Ω\r\n UFO Hazard (Omega)\r\n Rintangan melayang di area udara yang harus dihindari.\r\n \r\n \r\n \r\n \r\n \r\n \r\n Fitur Utama\r\n \r\n 3 Round & 18 Level: Terbagi dalam 3 tahap (1–6, 7–12, 13–18). Selesaikan setiap Round untuk membuka tahap selanjutnya.\r\n Stage Ujian Khusus (Level 6): Lintasan singkat tanpa Checkpoint, tanpa Pause, dan dengan batas waktu!\r\n Instant Respawn: Gagal? Langsung ulang dari checkpoint terakhir tanpa layar Game Over yang memutus ritme.\r\n Minimalist Dark Neon & Solo Piano BGM: Visual bersih dengan latar belakang parallax koordinat dan musik piano santai.\r\n \r\n \r\n \r\n \r\n Built with Godot Engine 4 & Generative AI\n\n\r\n Created by Muchamad Fadlulloh\n\n\r\n \r\n<div",
     "coverUrl": "https://img.itch.zone/aW1nLzM0MjQzNTYxLnBuZw==/315x250%23c/9UW6Sf.png",
     "published": true,
     "publishedAt": "2026-12-19T06:32:43Z",
     "classification": "game",
     "platforms": [],
     "downloadsCount": 0,
-    "viewsCount": 0,
-    "syncedAt": "2026-12-19T10:17:42.886Z"
+    "viewsCount": 1,
+    "screenshots": [
+      "https://img.itch.zone/aW1hZ2UvNTY2NTI2MC8zNDI0NDA4My5wbmc=/original/Ia7RHb.png",
+      "https://img.itch.zone/aW1hZ2UvNTY2NTI2MC8zNDI0NDEyMS5wbmc=/original/emJ1RG.png",
+      "https://img.itch.zone/aW1hZ2UvNTY2NTI2MC8zNDI0NDEyMC5wbmc=/original/uT5%2BCP.png"
+    ],
+    "trailerUrl": "",
+    "embedUrl": "https://html-classic.itch.zone/html/21612722/index.html?v=1797669077",
+    "syncedAt": "2026-12-19T12:31:31.075Z",
+    "engine": "Godot / GDScript",
+    "role": "Solo Developer",
+    "genre": "Puzzle Platformer",
+    "teamSize": "Solo",
+    "jam": "Independent release",
+    "files": [],
+    "descriptionHtml": "<div style=\"background-color: #080d18; color: #e2e8f0; padding: 24px; border: 1px solid #1e3a5f\">\r\n  \r\n  <div style=\"text-align: center; padding-bottom: 20px; margin-bottom: 24px\">\r\n    <h1 style=\"color: #00f0ff; margin: 0 0 8px 0\">SYMBOLED</h1>\r\n    <p style=\"color: #94a3b8; margin: 0\"><em>A Minimalist 2D Precision Platformer</em></p>\r\n    <p style=\"margin-top: 14px\">\r\n      <span style=\"background-color: #112240; color: #00f0ff; border: 1px solid #00f0ff; padding: 4px 12px; margin: 3px\">No Walking</span>\r\n      <span style=\"background-color: #112240; color: #39ff14; border: 1px solid #39ff14; padding: 4px 12px; margin: 3px\">Instant Respawn</span>\r\n      <span style=\"background-color: #112240; color: #ffd700; border: 1px solid #ffd700; padding: 4px 12px; margin: 3px\">3 Rounds • 18 Stages</span>\r\n    </p>\r\n  </div>\r\n  \r\n  <div style=\"margin-bottom: 24px\">\r\n    <h2 style=\"color: #00f0ff; padding-left: 10px; margin-bottom: 10px\">Tentang Game</h2>\r\n    <p style=\"margin: 0; color: #cbd5e1\">\r\n      <strong>Symboled</strong> adalah game <em>2D minimalist action-platformer</em> yang berlatar di ruang koordinat matematika abstrak. Tidak ada kemampuan berjalan datar maupun bertarung&mdash;kendalikan <strong>π (Pi)</strong> dengan lompatan membusur yang presisi, hindari jebakan geometris, dan capai portal <strong>θ (Theta)</strong> di setiap level!\r\n    </p>\r\n  </div>\r\n  \r\n  <div style=\"background-color: #0f172a; border: 1px solid #1e293b; padding: 16px; margin-bottom: 24px\">\r\n    <h2 style=\"color: #ffd700; margin-top: 0; margin-bottom: 12px\">Kontrol (Hanya 2 Tombol!)</h2>\r\n    <table style=\"width: 100%\">\r\n      <tbody><tr>\r\n        <td style=\"padding: 8px; width: 35%\"><strong style=\"color: #00f0ff\">A</strong> / <strong style=\"color: #00f0ff\">← Panah Kiri</strong></td>\r\n        <td style=\"padding: 8px\">Melompat membusur ke arah <strong>Kiri-Atas</strong></td>\r\n      </tr>\r\n      <tr>\r\n        <td style=\"padding: 8px\"><strong style=\"color: #00f0ff\">D</strong> / <strong style=\"color: #00f0ff\">→ Panah Kanan</strong></td>\r\n        <td style=\"padding: 8px\">Melompat membusur ke arah <strong>Kanan-Atas</strong></td>\r\n      </tr>\r\n    </tbody></table>\r\n    <p style=\"margin: 10px 0 0 0; color: #94a3b8\">\r\n- Tanpa tombol berjalan atau lompat terpisah. Gunakan ritme dan ketepatan arah untuk menguasai setiap pijakan!\r\n    </p>\r\n  </div>\r\n  \r\n  <div style=\"margin-bottom: 24px\">\r\n    <h2 style=\"color: #00f0ff; padding-left: 10px; margin-bottom: 12px\">Elemen &amp; Simbol Matematika</h2>\r\n    <table style=\"width: 100%; background-color: #0f172a\">\r\n      <thead>\r\n        <tr style=\"background-color: #162447; color: #00f0ff; text-align: left\">\r\n          <th style=\"padding: 10px; width: 15%; text-align: center\">Simbol</th>\r\n          <th style=\"padding: 10px; width: 30%\">Nama Objek</th>\r\n          <th style=\"padding: 10px\">Fungsi</th>\r\n        </tr>\r\n      </thead>\r\n      <tbody>\r\n        <tr>\r\n          <td style=\"padding: 8px; text-align: center; color: #ffd700\"><strong>π</strong></td>\r\n          <td style=\"padding: 8px\"><strong>Player (Pi)</strong></td>\r\n          <td style=\"padding: 8px\">Karakter utama yang dikendalikan pemain.</td>\r\n        </tr>\r\n        <tr>\r\n          <td style=\"padding: 8px; text-align: center; color: #00f0ff\"><strong>θ</strong></td>\r\n          <td style=\"padding: 8px\"><strong>Portal Finish (Theta)</strong></td>\r\n          <td style=\"padding: 8px\">Gerbang tujuan akhir untuk lanjut ke level berikutnya.</td>\r\n        </tr>\r\n        <tr>\r\n          <td style=\"padding: 8px; text-align: center; color: #39ff14\"><strong>λ</strong></td>\r\n          <td style=\"padding: 8px\"><strong>Checkpoint (Lambda)</strong></td>\r\n          <td style=\"padding: 8px\">Menyimpan posisi <em>respawn</em> secara otomatis.</td>\r\n        </tr>\r\n        <tr>\r\n          <td style=\"padding: 8px; text-align: center; color: #60a5fa\"><strong>−</strong></td>\r\n          <td style=\"padding: 8px\"><strong>Platform (Minus)</strong></td>\r\n          <td style=\"padding: 8px\">Pijakan utama (statis maupun bergerak).</td>\r\n        </tr>\r\n        <tr>\r\n          <td style=\"padding: 8px; text-align: center; color: #a78bfa\"><strong>+</strong></td>\r\n          <td style=\"padding: 8px\"><strong>Rotating / Bounce</strong></td>\r\n          <td style=\"padding: 8px\">Platform berputar atau memantulkan karakter ke atas.</td>\r\n        </tr>\r\n        <tr>\r\n          <td style=\"padding: 8px; text-align: center; color: #94a3b8\"><strong>√</strong></td>\r\n          <td style=\"padding: 8px\"><strong>Disappearing</strong></td>\r\n          <td style=\"padding: 8px\">Platform rapuh yang menghilang sesaat setelah diinjak.</td>\r\n        </tr>\r\n        <tr>\r\n          <td style=\"padding: 8px; text-align: center; color: #ff2a5f\"><strong>×</strong></td>\r\n          <td style=\"padding: 8px\"><strong>Saw-blade Hazard</strong></td>\r\n          <td style=\"padding: 8px\">Gerigi berputar merah neon yang memicu <em>respawn</em>.</td>\r\n        </tr>\r\n        <tr>\r\n          <td style=\"padding: 8px; text-align: center; color: #c084fc\"><strong>α</strong></td>\r\n          <td style=\"padding: 8px\"><strong>Patrol Enemy (Alpha)</strong></td>\r\n          <td style=\"padding: 8px\">Musuh darat yang berpatroli bolak-balik di platform.</td>\r\n        </tr>\r\n        <tr>\r\n          <td style=\"padding: 8px; text-align: center; color: #ff2a5f\"><strong>Ω</strong></td>\r\n          <td style=\"padding: 8px\"><strong>UFO Hazard (Omega)</strong></td>\r\n          <td style=\"padding: 8px\">Rintangan melayang di area udara yang harus dihindari.</td>\r\n        </tr>\r\n      </tbody>\r\n    </table>\r\n  </div>\r\n  \r\n  <div style=\"margin-bottom: 24px\">\r\n    <h2 style=\"color: #39ff14; padding-left: 10px; margin-bottom: 10px\">Fitur Utama</h2>\r\n    <ul style=\"padding-left: 20px; margin: 0; color: #cbd5e1\">\r\n      <li style=\"margin-bottom: 6px\"><strong>3 Round &amp; 18 Level:</strong> Terbagi dalam 3 tahap (1–6, 7–12, 13–18). Selesaikan setiap Round untuk membuka tahap selanjutnya.</li>\r\n      <li style=\"margin-bottom: 6px\"><strong>Stage Ujian Khusus (Level 6):</strong> Lintasan singkat <em>tanpa Checkpoint</em>, <em>tanpa Pause</em>, dan dengan <em>batas waktu</em>!</li>\r\n      <li style=\"margin-bottom: 6px\"><strong>Instant Respawn:</strong> Gagal? Langsung ulang dari checkpoint terakhir tanpa layar <em>Game Over</em> yang memutus ritme.</li>\r\n      <li style=\"margin-bottom: 6px\"><strong>Minimalist Dark Neon &amp; Solo Piano BGM:</strong> Visual bersih dengan latar belakang <em>parallax</em> koordinat dan musik piano santai.</li>\r\n    </ul>\r\n  </div>\r\n  \r\n  <div style=\"text-align: center; padding-top: 16px; color: #94a3b8\">\r\n    <p style=\"margin: 0 0 4px 0\">Built with <strong style=\"color: #00f0ff\">Godot Engine 4</strong> &amp; <strong style=\"color: #a78bfa\">Generative AI</strong></p>\r\n    <p style=\"margin: 0\">Created by <strong>Muchamad Fadlulloh</strong></p>\r\n  </div>\r\n</div></div><div"
   },
   {
     "id": 3778853,
     "title": "Typeuran",
     "slug": "typeuran",
+    "categories": ["rapid-prototyping"],
     "url": "https://norifumiii.itch.io/typeuran",
-    "description": "Type the order to serve the costumer!",
+    "description": "class=\"formatted_description user_formatted\">Typeuran\r\n\r\nGame Overview\r\nTypeuran is a fast-paced typing game where players is a Fox, who work in a foodtruck restaurant. Every customer that approaches brings not just their order, but also their emotions.\n\n\r\nThis game was made under the GameSeed theme “Real Life Experience.” It reflects the pressure of real-world service jobs where your brain goes blank, fingers slip, and one small typo could be a disaster. Just like real life, huh?\n\n\r\nHow To Play\r\n1. Customers will show up and order food.\n\n\r\n2. Type the order as it shown on the monitor, include with the space bar as fast as possible\n\n\r\n3. If you took too long to type you&#x27;re gonna make the customer mad and the order would be failed, but if you can type fast enough you gonna make the costumer happy\n\n\r\n4. The better the mood, the more coin you gonna get\n\n\r\n\n\r\nTeam \r\nTeam name : CTRL + Cat\n\n\r\nTeam Id : 102\n\n\r\nMember :\n\n\r\nNesya NorifumiMuhammad Nur FathoniFisyahbilillah Mayrizqy NurhanifahNur MarlindaMuchamad Fadlulloh Hendrik Elang Media PrasetyaAhmad RamadhaniAulia Salzabila<div",
     "coverUrl": "https://img.itch.zone/aW1nLzIyNDk3MzUxLnBuZw==/315x250%23c/JDZs4%2F.png",
     "published": true,
     "publishedAt": "2025-08-03T19:45:59Z",
@@ -264,6 +425,19 @@
     "platforms": [],
     "downloadsCount": 0,
     "viewsCount": 425,
-    "syncedAt": "2026-12-19T10:17:42.886Z"
+    "screenshots": [
+      "https://img.itch.zone/aW1hZ2UvMzc3ODg1My8yMjU0NDkzNy5wbmc=/original/MZ2sak.png",
+      "https://img.itch.zone/aW1hZ2UvMzc3ODg1My8yMjU0NDQzNS5wbmc=/original/ka3tlB.png"
+    ],
+    "trailerUrl": "https://www.youtube.com/embed/2v3Gprax4cs",
+    "embedUrl": "https://html-classic.itch.zone/html/17204936/WebGL Brotli/index.html?v=1782655141",
+    "syncedAt": "2026-12-19T12:31:31.689Z",
+    "engine": "Unity / C#",
+    "role": "Game Programmer",
+    "genre": "Typing",
+    "teamSize": "Solo",
+    "jam": "Independent release",
+    "files": [],
+    "descriptionHtml": "<h1 class=\"text-center\">Typeuran</h1>\r\n<h3><em></em></h3>\r\n<h3>Game Overview</h3>\r\n<p><strong>Typeuran</strong> is a fast-paced typing game where players is a Fox, who work in a foodtruck restaurant.<strong>&nbsp;</strong>&nbsp;Every customer that approaches brings not just their order, but also their <strong>emotions</strong>.</p>\r\n<p>This game was made under the GameSeed theme <strong>“Real Life Experience.”</strong> It reflects the pressure of real-world service jobs where your brain goes blank, fingers slip, and one small <strong>typo</strong> could be a disaster. Just like real life, huh?</p>\r\n<h3>How To Play</h3>\r\n<p>1. Customers will show up and order food.</p>\r\n<p>2. Type the order as it shown on the monitor, include with the space bar as fast as possible</p>\r\n<p>3.&nbsp; If you&nbsp;took too long to type you&#x27;re gonna make the customer mad and the order would be failed, but if you can type fast enough you gonna&nbsp;make the costumer happy</p>\r\n<p>4. The better the mood, the more coin you gonna get</p>\r\n<p><br></p>\r\n<h4>Team&nbsp;</h4>\r\n<p><strong>Team name&nbsp;</strong> : CTRL + Cat</p>\r\n<p><strong>Team Id&nbsp; :&nbsp;</strong>102</p>\r\n<p><strong>Member</strong> :</p>\r\n<ul><li>Nesya Norifumi</li><li>Muhammad Nur Fathoni</li><li>Fisyahbilillah Mayrizqy Nurhanifah</li><li>Nur Marlinda</li><li>Muchamad Fadlulloh&nbsp;</li><li>Hendrik Elang Media Prasetya</li><li>Ahmad Ramadhani</li><li>Aulia Salzabila</li></ul></div><div"
   }
 ]
