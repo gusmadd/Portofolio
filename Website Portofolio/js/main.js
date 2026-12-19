@@ -1,4 +1,4 @@
-(() => {
+﻿(() => {
   'use strict';
 
   const body = document.body;
@@ -459,7 +459,7 @@
     const source = String(value || '')
       .replace(/class\s*=\s*["'][^"']*formatted_description[^"']*["']\s*>/gi, '')
       .replace(/<br\s*\/?>/gi, '\n')
-      .replace(/<li\b[^>]*>/gi, '\n• ')
+      .replace(/<li\b[^>]*>/gi, '\nâ€¢ ')
       .replace(/<\/(?:p|li|div|h[1-6])\s*>/gi, '\n')
       .replace(/<div\b[^>]*>?/gi, '\n');
     const parsed = new DOMParser().parseFromString(source, 'text/html');
@@ -572,7 +572,7 @@
         flushList();
         return;
       }
-      const bullet = line.match(/^(?:[-*•])\s+(.+)$/);
+      const bullet = line.match(/^(?:[-*â€¢])\s+(.+)$/);
       if (bullet) {
         flushParagraph();
         list.push(bullet[1]);
@@ -646,7 +646,7 @@
     projectFiles.forEach((file) => {
       const extension = fileExtension(file.label);
       const size = formatSize(file.size);
-      const details = [extension !== 'FILE' ? extension : '', size].filter(Boolean).join(' · ');
+      const details = [extension !== 'FILE' ? extension : '', size].filter(Boolean).join(' Â· ');
       actions.push(`<a class="btn btn-download" href="${escapeHtml(file.url)}" download aria-label="Download ${escapeHtml(file.label)}">Download${details ? ` <span class="download-file">${escapeHtml(details)}</span>` : ''}</a>`);
     });
     if (embedUrl) actions.push(`<a class="btn btn-outline" href="${escapeHtml(embedUrl)}" target="_blank" rel="noopener noreferrer">Play in Browser <span aria-hidden="true">&#9654;</span></a>`);
@@ -755,7 +755,7 @@
     const statBits = [];
     if (views > 0) statBits.push(`${views.toLocaleString('en-US')} views`);
     if (downloads > 0) statBits.push(`${downloads.toLocaleString('en-US')} downloads`);
-    if (statBits.length) badges.push(`<span class="badge badge-stat">${escapeHtml(statBits.join(' · '))}</span>`);
+    if (statBits.length) badges.push(`<span class="badge badge-stat">${escapeHtml(statBits.join(' Â· '))}</span>`);
     const tagBits = [engine, String(project.genre || '').trim()].filter(Boolean);
     if (tagBits.length) badges.push(`<span class="badge badge-tag">${escapeHtml(tagBits.join(' / '))}</span>`);
 
@@ -886,181 +886,6 @@
       if (project) openProjectModal(project);
     });
     loadProjects();
-  }
-
-  const sceneLayer = document.getElementById('scene-layer');
-  const bgCanvas = document.getElementById('bg-canvas');
-  if (sceneLayer && bgCanvas && window.THREE) {
-    const THREE = window.THREE;
-    const renderer = new THREE.WebGLRenderer({ canvas: bgCanvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setClearColor(0x000000, 0);
-    renderer.outputEncoding = THREE.sRGBEncoding;
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
-    camera.position.set(0, 0, 14);
-    camera.lookAt(0, 0, 0);
-
-    scene.add(new THREE.AmbientLight(0xffffff, 1));
-    const keyLight = new THREE.DirectionalLight(0xfff6ea, 0.7);
-    keyLight.position.set(4, 7, 6);
-    scene.add(keyLight);
-    const fillLight = new THREE.DirectionalLight(0xdae6dc, 0.3);
-    fillLight.position.set(-4, 2, -3);
-    scene.add(fillLight);
-
-    const world = new THREE.Group();
-    world.position.x = 0.5;
-    scene.add(world);
-
-    const rockMaterial = new THREE.MeshStandardMaterial({ color: 0x82766b, roughness: 1, flatShading: true });
-    const soilMaterial = new THREE.MeshStandardMaterial({ color: 0x8c715a, roughness: 1, flatShading: true });
-    const grassMaterial = new THREE.MeshStandardMaterial({ color: 0x4f7a55, roughness: 1, flatShading: true });
-    const grassLightMaterial = new THREE.MeshStandardMaterial({ color: 0x6e9a6e, roughness: 1, flatShading: true });
-    const ladderMaterial = new THREE.MeshStandardMaterial({ color: 0x9a8268, roughness: 1 });
-
-    const islandYs = [3.4, 1.4, -0.6, -2.6, -4.6];
-    islandYs.forEach((y, index) => {
-      const island = new THREE.Group();
-      island.position.y = y;
-      island.scale.setScalar(index === 1 || index === 2 ? 0.86 : 1);
-
-      const rock = new THREE.Mesh(new THREE.ConeGeometry(1.25, 1.55, 7, 1), rockMaterial);
-      rock.rotation.x = Math.PI;
-      rock.position.y = -0.78;
-      island.add(rock);
-
-      const soil = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.18, 0.28, 7), soilMaterial);
-      soil.position.y = -0.1;
-      island.add(soil);
-
-      const grass = new THREE.Mesh(new THREE.CylinderGeometry(1.32, 1.25, 0.2, 7), grassMaterial);
-      grass.position.y = 0.12;
-      island.add(grass);
-
-      [
-        [-0.6, 0.36, 0.2],
-        [0.35, 0.36, -0.45],
-        [0.75, 0.36, 0.3]
-      ].forEach((position, positionIndex) => {
-        const tuft = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.3, 5), positionIndex % 2 ? grassLightMaterial : grassMaterial);
-        tuft.position.set(position[0], position[1] + 0.12, position[2]);
-        island.add(tuft);
-      });
-
-      world.add(island);
-    });
-
-    const ladderHeight = 8.8;
-    const railGeometry = new THREE.CylinderGeometry(0.022, 0.022, ladderHeight, 6);
-    [-0.16, 0.16].forEach((x) => {
-      const rail = new THREE.Mesh(railGeometry, ladderMaterial);
-      rail.position.set(x, 0, 0);
-      world.add(rail);
-    });
-    const rungGeometry = new THREE.CylinderGeometry(0.02, 0.02, 0.35, 6);
-    for (let y = -4.25; y <= 4.25; y += 0.55) {
-      const rung = new THREE.Mesh(rungGeometry, ladderMaterial);
-      rung.rotation.z = Math.PI / 2;
-      rung.position.set(0, y, 0);
-      world.add(rung);
-    }
-
-    const character = new THREE.Group();
-    const skinMaterial = new THREE.MeshStandardMaterial({ color: 0xd6a07d, roughness: 0.9, flatShading: true });
-    const shirtMaterial = new THREE.MeshStandardMaterial({ color: 0x1f5e43, roughness: 0.9, flatShading: true });
-    const pantsMaterial = new THREE.MeshStandardMaterial({ color: 0x2b2b2b, roughness: 0.9, flatShading: true });
-    const hairMaterial = new THREE.MeshStandardMaterial({ color: 0x24211e, roughness: 1, flatShading: true });
-
-    const head = new THREE.Mesh(new THREE.SphereGeometry(0.14, 10, 8), skinMaterial);
-    head.position.y = 0.62;
-    character.add(head);
-    const hair = new THREE.Mesh(new THREE.SphereGeometry(0.145, 10, 8, 0, Math.PI * 2, 0, Math.PI * 0.55), hairMaterial);
-    hair.position.y = 0.64;
-    character.add(hair);
-    const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.16, 0.34, 8), shirtMaterial);
-    torso.position.y = 0.35;
-    character.add(torso);
-    [-0.07, 0.07].forEach((x) => {
-      const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.26, 6), pantsMaterial);
-      leg.position.set(x, 0.08, 0);
-      character.add(leg);
-    });
-    [-0.17, 0.17].forEach((x) => {
-      const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.038, 0.3, 6), shirtMaterial);
-      arm.position.set(x, 0.38, 0.04);
-      arm.rotation.z = x > 0 ? -0.4 : 0.4;
-      character.add(arm);
-    });
-    character.position.set(0, 2.5, 1.6);
-    character.scale.setScalar(1.1);
-    world.add(character);
-
-    const climbTop = 2.5;
-    const climbBottom = -4.2;
-    let targetY = climbTop;
-    let currentY = climbTop;
-    let targetRotation = 0;
-    let animationId = null;
-
-    const readScroll = () => {
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-      targetY = climbTop - progress * (climbTop - climbBottom);
-      if (reducedMotion) {
-        currentY = targetY;
-        character.position.y = currentY;
-        renderer.render(scene, camera);
-      }
-    };
-
-    const resizeScene = () => {
-      const rect = sceneLayer.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      renderer.setSize(rect.width, rect.height, false);
-      camera.aspect = rect.width / rect.height;
-      camera.position.z = window.innerWidth < 700 ? 17 : 14;
-      world.position.x = window.innerWidth < 700 ? 0 : 0.5;
-      camera.lookAt(0, 0, 0);
-      camera.updateProjectionMatrix();
-    };
-
-    window.addEventListener('pointermove', (event) => {
-      targetRotation = (event.clientX / Math.max(1, window.innerWidth) - 0.5) * 0.7;
-      if (reducedMotion) {
-        world.rotation.y = targetRotation;
-        renderer.render(scene, camera);
-      }
-    }, { passive: true });
-    window.addEventListener('scroll', readScroll, { passive: true });
-    window.addEventListener('resize', resizeScene);
-
-    const tick = () => {
-      animationId = requestAnimationFrame(tick);
-      world.rotation.y += (targetRotation - world.rotation.y) * 0.05;
-      currentY += (targetY - currentY) * 0.06;
-      character.position.y = currentY;
-      character.rotation.z = Math.sin(currentY * 2) * 0.05;
-      renderer.render(scene, camera);
-    };
-
-    resizeScene();
-    readScroll();
-    currentY = targetY;
-    character.position.y = currentY;
-    renderer.render(scene, camera);
-
-    if (!reducedMotion && !document.hidden) tick();
-
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
-        cancelAnimationFrame(animationId);
-        animationId = null;
-      } else if (!reducedMotion && animationId === null) {
-        animationId = requestAnimationFrame(tick);
-      }
-    });
   }
 
   const skillTags = Array.from(document.querySelectorAll('.skill-tag'));
