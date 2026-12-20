@@ -272,11 +272,11 @@
     return mesh;
   }
 
-  function buildGrassTuft(seed, scale = 1) {
+  function buildGrassTuft(seed, scale = 1, palette = null) {
     const rand = mulberry32(seed);
     const group = new THREE.Group();
     const bladeCount = 5 + Math.floor(rand() * 4);
-    const baseColors = [0x6f854d, 0x829958, 0x93ab65, 0x5f7643];
+    const baseColors = palette || [0x6f854d, 0x829958, 0x93ab65, 0x5f7643];
     const tris = [];
 
     for (let i = 0; i < bladeCount; i += 1) {
@@ -350,11 +350,13 @@
     return mesh;
   }
 
-  function buildLushTree(seed, scale = 1, variant = 0) {
+  function buildLushTree(seed, scale = 1, variant = 0, customLeafPalette = null, customBarkColors = null) {
     const rand = mulberry32(seed);
     const tree = new THREE.Group();
+    const barkLight = customBarkColors ? customBarkColors.light : 0x866143;
+    const barkDark = customBarkColors ? customBarkColors.dark : 0x694a33;
     const woodPalette = (c, n, r) => {
-      const hex = n.x < 0 ? 0x866143 : 0x694a33;
+      const hex = n.x < 0 ? barkLight : barkDark;
       return jitterColor(hex, r, 0.05, 0.01);
     };
 
@@ -457,9 +459,9 @@
     // Canopy group for subtle breeze sway
     const canopy = new THREE.Group();
     canopy.position.copy(topPoint);
-    const leafPalette = variant === 0
+    const leafPalette = customLeafPalette || (variant === 0
       ? { light: 0x7a9a54, mid: 0x577845, dark: 0x3f5b35 }
-      : { light: 0x88a85c, mid: 0x628549, dark: 0x456338 };
+      : { light: 0x88a85c, mid: 0x628549, dark: 0x456338 });
 
     const mainRadius = (variant === 0 ? 0.27 : 0.21) * scale;
     const puffSpecs = variant === 0
@@ -494,9 +496,9 @@
     return { tree, canopy };
   }
 
-  function buildBush(seed, scale = 1) {
+  function buildBush(seed, scale = 1, customPalette = null) {
     const bush = new THREE.Group();
-    const palette = { light: 0x799654, mid: 0x587644, dark: 0x415935 };
+    const palette = customPalette || { light: 0x799654, mid: 0x587644, dark: 0x415935 };
     const puffs = [
       [0, 0.08, 0, 0.13, 0.74],
       [0.095, 0.06, 0.04, 0.095, 0.72],
@@ -508,6 +510,156 @@
       bush.add(p);
     });
     return bush;
+  }
+
+  function buildSnowPineTree(seed, scale = 1) {
+    const rand = mulberry32(seed);
+    const tree = new THREE.Group();
+    const barkMat = new THREE.MeshStandardMaterial({
+      color: linearColor(0x5d4637),
+      roughness: 0.95,
+      flatShading: true
+    });
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.038 * scale, 0.068 * scale, 0.34 * scale, 6), barkMat);
+    trunk.position.y = 0.14 * scale;
+    trunk.castShadow = true;
+    trunk.receiveShadow = true;
+    tree.add(trunk);
+
+    const canopy = new THREE.Group();
+    canopy.position.y = 0.24 * scale;
+    const tiers = [
+      { y: 0.04, r: 0.28, h: 0.32 },
+      { y: 0.22, r: 0.22, h: 0.28 },
+      { y: 0.38, r: 0.15, h: 0.24 },
+      { y: 0.52, r: 0.09, h: 0.19 }
+    ];
+    tiers.forEach((tier, i) => {
+      const base = new THREE.ConeGeometry(tier.r * scale, tier.h * scale, 7);
+      const geo = createFacetedGeometry(base, (c, n, r) => {
+        // Upper-facing sloped needles catch creamy snow dust; underside stays deep alpine spruce!
+        if (n.y > 0.38 && r() > 0.18) {
+          return jitterColor(r() > 0.4 ? 0xedf2f6 : 0xd5e0ec, r, 0.03, 0.01);
+        }
+        return jitterColor(r() > 0.5 ? 0x3b5d52 : 0x2a453e, r, 0.05, 0.015);
+      }, seed + 40 + i * 17);
+      const cone = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
+        vertexColors: true,
+        flatShading: true,
+        roughness: 0.9
+      }));
+      cone.position.y = tier.y * scale;
+      cone.rotation.y = rand() * Math.PI;
+      cone.castShadow = true;
+      cone.receiveShadow = true;
+      canopy.add(cone);
+    });
+    tree.add(canopy);
+    return { tree, canopy };
+  }
+
+  function buildIceCrystal(seed, scale = 1) {
+    const rand = mulberry32(seed);
+    const group = new THREE.Group();
+    const mat = new THREE.MeshStandardMaterial({
+      color: linearColor(0x9fd0e8),
+      roughness: 0.28,
+      metalness: 0.12,
+      flatShading: true,
+      transparent: true,
+      opacity: 0.88
+    });
+    const specs = [
+      { x: 0, z: 0, r: 0.052, h: 0.21, rx: 0.08, rz: -0.1 },
+      { x: 0.055, z: 0.03, r: 0.038, h: 0.14, rx: -0.18, rz: 0.24 },
+      { x: -0.048, z: -0.02, r: 0.032, h: 0.11, rx: 0.22, rz: -0.28 }
+    ];
+    specs.forEach((sp) => {
+      const m = new THREE.Mesh(new THREE.ConeGeometry(sp.r * scale, sp.h * scale, 5), mat);
+      m.position.set(sp.x * scale, sp.h * scale * 0.42, sp.z * scale);
+      m.rotation.set(sp.rx, rand() * Math.PI, sp.rz);
+      m.castShadow = true;
+      m.receiveShadow = true;
+      group.add(m);
+    });
+    return group;
+  }
+
+  function buildFlowerCluster(seed, colors = [0xfff5de, 0xf2c85b], scale = 1) {
+    const rand = mulberry32(seed);
+    const group = new THREE.Group();
+    const stemMat = new THREE.MeshStandardMaterial({ color: linearColor(0x637d47), roughness: 0.9, flatShading: true });
+    const count = 2 + Math.floor(rand() * 3);
+    for (let i = 0; i < count; i += 1) {
+      const a = rand() * Math.PI * 2;
+      const d = rand() * 0.06 * scale;
+      const h = (0.07 + rand() * 0.05) * scale;
+      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.008 * scale, 0.01 * scale, h, 4), stemMat);
+      stem.position.set(Math.cos(a) * d, h * 0.5, Math.sin(a) * d);
+      stem.rotation.set((rand() - 0.5) * 0.25, 0, (rand() - 0.5) * 0.25);
+      group.add(stem);
+
+      const bloom = new THREE.Mesh(
+        new THREE.DodecahedronGeometry(0.026 * scale, 0),
+        new THREE.MeshStandardMaterial({
+          color: linearColor(colors[i % colors.length]),
+          roughness: 0.82,
+          flatShading: true
+        })
+      );
+      bloom.position.set(Math.cos(a) * d, h + 0.012 * scale, Math.sin(a) * d);
+      group.add(bloom);
+    }
+    return group;
+  }
+
+  function buildScatteredPetals(seed, colors, count = 16, getTopY, getRimRadius, isClear) {
+    const rand = mulberry32(seed);
+    const group = new THREE.Group();
+    const geo = new THREE.CircleGeometry(0.032, 5);
+    geo.rotateX(-Math.PI / 2);
+    for (let i = 0; i < count; i += 1) {
+      const ang = rand() * Math.PI * 2;
+      const r = getRimRadius(ang) * lerp(0.28, 0.9, rand());
+      const lx = Math.cos(ang) * r;
+      const lz = Math.sin(ang) * r;
+      if (!isClear(lx, lz, 0.02)) continue;
+      const m = new THREE.Mesh(
+        geo,
+        new THREE.MeshBasicMaterial({
+          color: linearColor(colors[Math.floor(rand() * colors.length)]),
+          side: THREE.DoubleSide
+        })
+      );
+      m.position.set(lx, getTopY(lx, lz) + 0.012, lz);
+      m.scale.setScalar(0.75 + rand() * 0.65);
+      m.rotation.y = rand() * Math.PI * 2;
+      group.add(m);
+    }
+    return group;
+  }
+
+  function buildStoneLantern(scale = 1) {
+    const group = new THREE.Group();
+    const stone = new THREE.MeshStandardMaterial({ color: linearColor(0x9a958d), roughness: 0.94, flatShading: true });
+    const glow = new THREE.MeshStandardMaterial({
+      color: linearColor(0xffdfa3),
+      emissive: linearColor(0xf2a94b),
+      emissiveIntensity: 0.55,
+      roughness: 0.4
+    });
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.065 * scale, 0.08 * scale, 0.045 * scale, 6), stone);
+    base.position.y = 0.022 * scale;
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.032 * scale, 0.038 * scale, 0.13 * scale, 6), stone);
+    post.position.y = 0.105 * scale;
+    const box = new THREE.Mesh(new THREE.BoxGeometry(0.082 * scale, 0.075 * scale, 0.082 * scale), glow);
+    box.position.y = 0.20 * scale;
+    const roof = new THREE.Mesh(new THREE.ConeGeometry(0.115 * scale, 0.065 * scale, 4), stone);
+    roof.position.y = 0.265 * scale;
+    roof.rotation.y = Math.PI / 4;
+    [base, post, roof].forEach((m) => { m.castShadow = true; m.receiveShadow = true; });
+    group.add(base, post, box, roof);
+    return group;
   }
 
   function buildAridOutcrop(seed, scale = 1) {
@@ -538,11 +690,18 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Procedural Floating Island Builder (2 Distinct Types: 'lush' & 'arid')
+  // Procedural Floating Island Builder (6 Distinct Seasonal Biomes!)
+  //   'spring' | 'arid' | 'autumn' | 'winter' | 'sakura' | 'summer'
   // ---------------------------------------------------------------------------
   function buildIsland(spec, index, clearZonesWorld = []) {
     const rand = mulberry32(1001 + index * 7919);
-    const isLush = spec.type === 'lush';
+    const biome = spec.type;
+    const isArid = biome === 'arid';
+    const isWinter = biome === 'winter';
+    const isAutumn = biome === 'autumn';
+    const isSakura = biome === 'sakura';
+    const isSummer = biome === 'summer';
+    const hasThickCap = !isArid;
     const group = new THREE.Group();
     group.position.set(spec.pos.x, spec.pos.y, spec.pos.z);
     group.scale.setScalar(spec.scale);
@@ -557,7 +716,7 @@
     const a3 = 0.025 + rand() * 0.025;
     const tipOffsetX = (rand() - 0.5) * 0.22;
     const tipOffsetZ = (rand() - 0.5) * 0.22;
-    const rockDepth = (isLush ? 1.42 : 1.50) + rand() * 0.18;
+    const rockDepth = (isArid ? 1.50 : 1.42) + rand() * 0.18;
 
     // Exact silhouette radius in LOCAL island space at angle theta
     const getRimRadius = (angle) => (
@@ -570,13 +729,12 @@
       const ang = Math.atan2(lz, lx);
       const rimR = getRimRadius(ang);
       const normR = clamp(r / Math.max(0.1, rimR), 0, 1.2);
-      const dome = (1 - smoothstep(clamp((normR - 0.15) / 0.85, 0, 1))) * (isLush ? 0.065 : 0.055);
+      const dome = (1 - smoothstep(clamp((normR - 0.15) / 0.85, 0, 1))) * (hasThickCap ? 0.065 : 0.055);
       const wave =
-        Math.sin(lx * 3.1 + p1) * Math.cos(lz * 2.9 + p2) * (isLush ? 0.022 : 0.032) +
+        Math.sin(lx * 3.1 + p1) * Math.cos(lz * 2.9 + p2) * (hasThickCap ? 0.022 : 0.032) +
         Math.sin(lx * 6.2 - lz * 5.1 + p3) * 0.008;
-      // Keep the central area gently flat so standing & ladder feet feel grounded
       const flatMask = smoothstep(clamp(normR / 0.55, 0, 1));
-      return (isLush ? 0.13 : 0.12) + dome + wave * flatMask;
+      return (hasThickCap ? 0.13 : 0.12) + dome + wave * flatMask;
     };
 
     // Build rim ring points
@@ -629,8 +787,32 @@
       const h = clamp((c.y + rockDepth) / (rockDepth + 0.02), 0, 1);
       const sunFace = clamp(n.x * -0.45 + n.z * 0.55 + n.y * 0.35, -1, 1);
       let hex;
-      if (isLush) {
-        // Warm faceted ochre/terracotta/umber rock matching reference image
+      if (isWinter) {
+        // Cool slate-blue alpine cliff rock
+        if (h > 0.72) hex = sunFace > 0.15 ? 0x9aa6b5 : 0x768394;
+        else if (h > 0.45) hex = sunFace > 0.15 ? 0x7d8a9b : 0x5d6878;
+        else if (h > 0.22) hex = sunFace > 0.1 ? 0x626e7e : 0x485260;
+        else hex = 0x3a4350;
+      } else if (isAutumn) {
+        // Rich warm russet/sienna/cinnamon cliff rock
+        if (h > 0.72) hex = sunFace > 0.15 ? 0xb37f57 : 0x8e6041;
+        else if (h > 0.45) hex = sunFace > 0.15 ? 0x966745 : 0x704b33;
+        else if (h > 0.22) hex = sunFace > 0.1 ? 0x754f37 : 0x573a2a;
+        else hex = 0x462f23;
+      } else if (isSakura) {
+        // Soft warm taupe-stone rock harmonizing with blossom pink
+        if (h > 0.72) hex = sunFace > 0.15 ? 0xb09d93 : 0x8e7c74;
+        else if (h > 0.45) hex = sunFace > 0.15 ? 0x948279 : 0x71615a;
+        else if (h > 0.22) hex = sunFace > 0.1 ? 0x766760 : 0x574b46;
+        else hex = 0x473d39;
+      } else if (isSummer) {
+        // Warm sunlit golden limestone/coastal sandstone
+        if (h > 0.72) hex = sunFace > 0.15 ? 0xc7a377 : 0xa5835c;
+        else if (h > 0.45) hex = sunFace > 0.15 ? 0xad8a60 : 0x886a49;
+        else if (h > 0.22) hex = sunFace > 0.1 ? 0x8a6d4c : 0x695138;
+        else hex = 0x54402d;
+      } else if (!isArid) {
+        // Spring lush: warm ochre/terracotta/umber rock matching reference image
         if (h > 0.72) hex = sunFace > 0.15 ? 0xb48c6a : 0x936e50;
         else if (h > 0.45) hex = sunFace > 0.15 ? 0x9a7353 : 0x76553d;
         else if (h > 0.22) hex = sunFace > 0.1 ? 0x7b5a42 : 0x5c4232;
@@ -647,8 +829,8 @@
     }, { roughness: 0.94, metalness: 0.01 }, 200 + index * 31);
     group.add(rockMesh);
 
-    // ---- 2. Thick Overhanging Top Cap Slab (Grass Turf OR Dry Earth Rim) ----
-    const capOverhang = isLush ? 1.055 : 1.032;
+    // ---- 2. Thick Overhanging Top Cap Slab (Biome-specific bevel & scallop!) ----
+    const capOverhang = hasThickCap ? 1.055 : 1.032;
     const capTopOuter = rimAngles.map((ang) => {
       const r = getRimRadius(ang) * capOverhang;
       const lx = Math.cos(ang) * r;
@@ -656,16 +838,15 @@
       return new THREE.Vector3(lx, getTopY(lx, lz) - 0.008, lz);
     });
     const capMidLip = rimAngles.map((ang, i) => {
-      const r = getRimRadius(ang) * (capOverhang + (isLush ? 0.032 : 0.015));
-      const drop = isLush ? 0.072 + (i % 2) * 0.022 : 0.055 + (i % 2) * 0.014;
+      const r = getRimRadius(ang) * (capOverhang + (hasThickCap ? 0.032 : 0.015));
+      const drop = hasThickCap ? 0.072 + (i % 2) * 0.022 : 0.055 + (i % 2) * 0.014;
       const lx = Math.cos(ang) * r;
       const lz = Math.sin(ang) * r;
       return new THREE.Vector3(lx, getTopY(lx, lz) - drop, lz);
     });
     const capBotEdge = rimAngles.map((ang, i) => {
-      const r = getRimRadius(ang) * (isLush ? 1.005 : 0.995);
-      // Scalloped grass overhang hangs unevenly for lush islands!
-      const scallop = isLush ? 0.125 + Math.abs(Math.sin(i * 1.9 + p1)) * 0.095 : 0.105 + Math.abs(Math.cos(i * 2.1 + p2)) * 0.045;
+      const r = getRimRadius(ang) * (hasThickCap ? 1.005 : 0.995);
+      const scallop = hasThickCap ? 0.125 + Math.abs(Math.sin(i * 1.9 + p1)) * 0.095 : 0.105 + Math.abs(Math.cos(i * 2.1 + p2)) * 0.045;
       const lx = Math.cos(ang) * r;
       const lz = Math.sin(ang) * r;
       return new THREE.Vector3(lx, getTopY(lx, lz) - scallop, lz);
@@ -674,26 +855,43 @@
     const capTris = [];
     for (let i = 0; i < segments; i += 1) {
       const next = (i + 1) % segments;
-      // Top bevel face
       capTris.push([capTopOuter[i], capTopOuter[next], capMidLip[i]]);
       capTris.push([capTopOuter[next], capMidLip[next], capMidLip[i]]);
-      // Lower overhang edge face
       capTris.push([capMidLip[i], capMidLip[next], capBotEdge[i]]);
       capTris.push([capMidLip[next], capBotEdge[next], capBotEdge[i]]);
-      // Tuck underside lip back into rock ring so zero gaps appear from below!
       capTris.push([capBotEdge[i], capBotEdge[next], rockRings[0][i]]);
       capTris.push([capBotEdge[next], rockRings[0][next], rockRings[0][i]]);
     }
 
     const capMesh = makeTriangleMesh(capTris, (c, n, r) => {
-      if (isLush) {
-        if (n.y < -0.25) return jitterColor(0x5b4432, r, 0.04, 0.01); // shaded root soil beneath turf
-        if (n.y > 0.35) return jitterColor(0x889e5d, r, 0.055, 0.02); // sunlit grass bevel
-        return jitterColor(0x6d844c, r, 0.055, 0.02); // thick side grass lip
+      if (isWinter) {
+        if (n.y < -0.25) return jitterColor(0x6d7d90, r, 0.04, 0.01); // shaded frost edge
+        if (n.y > 0.35) return jitterColor(0xf0f4f8, r, 0.025, 0.005); // sunlit snow bevel
+        return jitterColor(0xcad7e6, r, 0.035, 0.01); // thick snowy lip
+      }
+      if (isAutumn) {
+        if (n.y < -0.25) return jitterColor(0x5a3c28, r, 0.04, 0.01);
+        if (n.y > 0.35) return jitterColor(0xb8964c, r, 0.055, 0.02);
+        return jitterColor(0x9a783d, r, 0.055, 0.02);
+      }
+      if (isSakura) {
+        if (n.y < -0.25) return jitterColor(0x5e4d43, r, 0.04, 0.01);
+        if (n.y > 0.35) return jitterColor(0x88a16b, r, 0.05, 0.02);
+        return jitterColor(0x6e8655, r, 0.05, 0.02);
+      }
+      if (isSummer) {
+        if (n.y < -0.25) return jitterColor(0x7c5e3f, r, 0.04, 0.01);
+        if (n.y > 0.35) return jitterColor(0xdcc291, r, 0.045, 0.015);
+        return jitterColor(0xc4a673, r, 0.045, 0.015);
+      }
+      if (!isArid) {
+        if (n.y < -0.25) return jitterColor(0x5b4432, r, 0.04, 0.01);
+        if (n.y > 0.35) return jitterColor(0x889e5d, r, 0.055, 0.02);
+        return jitterColor(0x6d844c, r, 0.055, 0.02);
       }
       if (n.y < -0.25) return jitterColor(0x68503d, r, 0.04, 0.01);
       return jitterColor(n.y > 0.35 ? 0xb49573 : 0x917257, r, 0.055, 0.015);
-    }, { roughness: 0.92 }, 300 + index * 47);
+    }, { roughness: isWinter ? 0.84 : 0.92 }, 300 + index * 47);
     group.add(capMesh);
 
     // ---- 3. Multi-Ring Undulating Top Terrain (Dirt-to-Grass OR Arid Sandstone) ----
@@ -724,34 +922,54 @@
 
     const topMesh = makeTriangleMesh(topTris, (c, n, r) => {
       const distNorm = Math.hypot(c.x, c.z) / baseRadius;
-      if (isLush) {
-        // Warm sandy-dirt clearing in the center transitioning naturally into rich sage/olive grass!
-        const patch = Math.sin(c.x * 3.8 + p1) * 0.14 + Math.cos(c.z * 3.5 + p2) * 0.12;
-        if (distNorm + patch < 0.42) {
-          return jitterColor(r() > 0.45 ? 0xbda181 : 0xad9070, r, 0.045, 0.012);
-        }
-        if (distNorm + patch < 0.56) {
-          return jitterColor(r() > 0.5 ? 0xa3a56f : 0x959d65, r, 0.045, 0.018);
-        }
+      const patch = Math.sin(c.x * 3.8 + p1) * 0.14 + Math.cos(c.z * 3.5 + p2) * 0.12;
+      if (isWinter) {
+        // Creamy snow top with subtle pale ice-blue hollow near edges
+        if (distNorm + patch < 0.42) return jitterColor(r() > 0.4 ? 0xf5f8fb : 0xe6edf4, r, 0.02, 0.005);
+        return jitterColor(r() > 0.5 ? 0xecf1f7 : 0xd9e3ee, r, 0.028, 0.008);
+      }
+      if (isAutumn) {
+        if (distNorm + patch < 0.40) return jitterColor(r() > 0.5 ? 0xb58d68 : 0xa37c59, r, 0.045, 0.012);
+        if (distNorm + patch < 0.55) return jitterColor(r() > 0.5 ? 0xb59553 : 0xa68949, r, 0.045, 0.018);
+        return jitterColor(r() > 0.6 ? 0xc29e50 : r() > 0.25 ? 0xa98d46 : 0x8e793e, r, 0.05, 0.02);
+      }
+      if (isSakura) {
+        // Calm warm gravel path center surrounded by soft sage-moss turf
+        if (distNorm + patch < 0.40) return jitterColor(r() > 0.5 ? 0xcabfb2 : 0xb8aca0, r, 0.04, 0.008);
+        return jitterColor(r() > 0.6 ? 0x95ad74 : r() > 0.3 ? 0x829b64 : 0x718957, r, 0.045, 0.018);
+      }
+      if (isSummer) {
+        // Warm golden sand clearing blending into bright coastal grass patch
+        if (distNorm + patch < 0.58) return jitterColor(r() > 0.5 ? 0xe5cca0 : 0xd8bc8c, r, 0.04, 0.012);
+        return jitterColor(r() > 0.5 ? 0x89ab5a : 0x77994c, r, 0.05, 0.02);
+      }
+      if (!isArid) {
+        if (distNorm + patch < 0.42) return jitterColor(r() > 0.45 ? 0xbda181 : 0xad9070, r, 0.045, 0.012);
+        if (distNorm + patch < 0.56) return jitterColor(r() > 0.5 ? 0xa3a56f : 0x959d65, r, 0.045, 0.018);
         const grassHex = r() > 0.65 ? 0x96ac68 : r() > 0.3 ? 0x82995b : 0x70874e;
         return jitterColor(grassHex, r, 0.05, 0.02);
       }
       // Arid island: dusty ochre, dry clay, sand, and pale gravel patches
-      const patch = Math.sin(c.x * 4.2 + p2) * 0.15 + Math.cos(c.z * 3.6 + p3) * 0.14;
-      if (distNorm + patch < 0.38) {
-        return jitterColor(r() > 0.5 ? 0xc4a98a : 0xb59879, r, 0.05, 0.012);
-      }
+      if (distNorm + patch < 0.38) return jitterColor(r() > 0.5 ? 0xc4a98a : 0xb59879, r, 0.05, 0.012);
       const aridHex = r() > 0.6 ? 0xad8f70 : r() > 0.25 ? 0x9a7d61 : 0x876c53;
       return jitterColor(aridHex, r, 0.055, 0.015);
-    }, { roughness: 0.94 }, 400 + index * 53);
+    }, { roughness: isWinter ? 0.85 : 0.94 }, 400 + index * 53);
     group.add(topMesh);
 
     // ---- 4. Floating Rock Crumbs / Debris (subtle life around every island!) ----
     const crumbTargets = [];
     const crumbCount = 3 + Math.floor(rand() * 2);
-    const crumbPalette = isLush
-      ? { top: 0xb18c6b, mid: 0x896649, low: 0x5c4230 }
-      : { top: 0xb79674, mid: 0x917357, low: 0x67503d };
+    const crumbPalette = isWinter
+      ? { top: 0xe6edf4, mid: 0x8d9bab, low: 0x566272 }
+      : isAutumn
+        ? { top: 0xb58258, mid: 0x8d5f3e, low: 0x5b3b27 }
+        : isSakura
+          ? { top: 0xb6a49a, mid: 0x8c7b73, low: 0x5b4e48 }
+          : isSummer
+            ? { top: 0xcaa678, mid: 0xa1805a, low: 0x6a5338 }
+            : !isArid
+              ? { top: 0xb18c6b, mid: 0x896649, low: 0x5c4230 }
+              : { top: 0xb79674, mid: 0x917357, low: 0x67503d };
     for (let k = 0; k < crumbCount; k += 1) {
       const ca = (k / crumbCount) * Math.PI * 2 + rand() * 0.9;
       const cd = getRimRadius(ca) * (1.16 + rand() * 0.16);
@@ -794,9 +1012,17 @@
       }
     };
 
-    const stonePalette = isLush
-      ? { top: 0xa8a59c, mid: 0x89867f, low: 0x676560 }
-      : { top: 0xb69c82, mid: 0x917963, low: 0x6a5747 };
+    const stonePalette = isWinter
+      ? { top: 0xebf0f5, mid: 0x8894a3, low: 0x566170 }
+      : isAutumn
+        ? { top: 0x9f9688, mid: 0x7d7468, low: 0x595249 }
+        : isSakura
+          ? { top: 0xaba7a0, mid: 0x86827b, low: 0x625f59 }
+          : isSummer
+            ? { top: 0xc2b7a5, mid: 0x9e9382, low: 0x73695c }
+            : !isArid
+              ? { top: 0xa8a59c, mid: 0x89867f, low: 0x676560 }
+              : { top: 0xb69c82, mid: 0x917963, low: 0x6a5747 };
 
     const tryPickSpot = (minRFactor, maxRFactor, pad, preferredAngle = null) => {
       for (let attempt = 0; attempt < 28; attempt += 1) {
@@ -817,29 +1043,23 @@
       placedProps.every((p) => Math.hypot(p.lx - lx, p.lz - lz) >= minDist)
     );
 
-    if (isLush) {
-      // ---- Lush Island Props: Trees, Bushes, Boulders, Grass Blade Tufts ----
-      // Hero Tree (placed toward the rear half so the character stays unobstructed!)
+    if (biome === 'spring') {
+      // ---- Spring Lush Island: emerald trees, bushes, boulders, grass tufts, wildflowers ----
       const treeSpot = tryPickSpot(0.46, 0.68, 0.24, -Math.PI * 0.48);
       if (treeSpot) {
         const { tree, canopy } = buildLushTree(1200 + index * 97, 0.92 + rand() * 0.16, 0);
         placeOnSurface(tree, treeSpot.lx, treeSpot.lz, 0.025, 0.28);
         swayTargets.push({ mesh: canopy, phase: rand() * Math.PI * 2, amp: 0.032 });
         placedProps.push({ lx: treeSpot.lx, lz: treeSpot.lz, r: 0.34 });
-
-        // Lush grass blades tucked around tree roots
         for (let g = 0; g < 3; g += 1) {
           const ga = rand() * Math.PI * 2;
           const gx = treeSpot.lx + Math.cos(ga) * (0.14 + rand() * 0.1);
           const gz = treeSpot.lz + Math.sin(ga) * (0.14 + rand() * 0.1);
           if (Math.hypot(gx, gz) < getRimRadius(Math.atan2(gz, gx)) * 0.94 && isClear(gx, gz, 0.06)) {
-            const tuft = buildGrassTuft(1700 + index * 41 + g * 13, 0.9 + rand() * 0.35);
-            placeOnSurface(tuft, gx, gz, 0.008, 0);
+            placeOnSurface(buildGrassTuft(1700 + index * 41 + g * 13, 0.9 + rand() * 0.35), gx, gz, 0.008, 0);
           }
         }
       }
-
-      // Companion smaller tree on alternate lush islands for extra lushness
       const tree2Spot = tryPickSpot(0.48, 0.72, 0.2, -Math.PI * 0.85);
       if (tree2Spot && farEnough(tree2Spot.lx, tree2Spot.lz, 0.56)) {
         const { tree, canopy } = buildLushTree(1400 + index * 83, 0.74 + rand() * 0.16, 1);
@@ -847,8 +1067,6 @@
         swayTargets.push({ mesh: canopy, phase: rand() * Math.PI * 2, amp: 0.04 });
         placedProps.push({ lx: tree2Spot.lx, lz: tree2Spot.lz, r: 0.28 });
       }
-
-      // Faceted grey boulders nestled into grass (just like reference image!)
       for (let b = 0; b < 3; b += 1) {
         const spot = tryPickSpot(0.50, 0.78, 0.16);
         if (!spot || !farEnough(spot.lx, spot.lz, 0.34)) continue;
@@ -857,27 +1075,7 @@
         boulder.rotation.set((rand() - 0.5) * 0.2, rand() * Math.PI * 2, (rand() - 0.5) * 0.2);
         placeOnSurface(boulder, spot.lx, spot.lz, br * 0.22, br * 1.15);
         placedProps.push({ lx: spot.lx, lz: spot.lz, r: br + 0.12 });
-
-        // Companion pebble beside boulder
-        const pa = rand() * Math.PI * 2;
-        const px = spot.lx + Math.cos(pa) * (br + 0.08);
-        const pz = spot.lz + Math.sin(pa) * (br + 0.08);
-        if (Math.hypot(px, pz) < getRimRadius(Math.atan2(pz, px)) * 0.92 && isClear(px, pz, 0.06)) {
-          const pebble = buildSculptedBoulder(0.05 + rand() * 0.035, 0.72, 2300 + index * 37 + b * 11, stonePalette);
-          placeOnSurface(pebble, px, pz, 0.015, 0);
-        }
-
-        // Grass tuft tucked right against boulder
-        const ta = rand() * Math.PI * 2;
-        const tx = spot.lx + Math.cos(ta) * (br + 0.06);
-        const tz = spot.lz + Math.sin(ta) * (br + 0.06);
-        if (Math.hypot(tx, tz) < getRimRadius(Math.atan2(tz, tx)) * 0.94 && isClear(tx, tz, 0.05)) {
-          const tuft = buildGrassTuft(2600 + index * 29 + b * 17, 0.8 + rand() * 0.35);
-          placeOnSurface(tuft, tx, tz, 0.008, 0);
-        }
       }
-
-      // Cozy leafy bush clusters
       for (let sh = 0; sh < 2; sh += 1) {
         const spot = tryPickSpot(0.55, 0.8, 0.12);
         if (!spot || !farEnough(spot.lx, spot.lz, 0.28)) continue;
@@ -886,14 +1084,177 @@
         placeOnSurface(bush, spot.lx, spot.lz, 0.02, 0.16);
         placedProps.push({ lx: spot.lx, lz: spot.lz, r: 0.2 });
       }
-
-      // Scatter natural multi-blade grass tufts around rim
       for (let g = 0; g < 11; g += 1) {
         const spot = tryPickSpot(0.52, 0.91, 0.06);
         if (!spot) continue;
         const tuft = buildGrassTuft(3200 + index * 71 + g * 19, 0.72 + rand() * 0.45);
         tuft.rotation.y = rand() * Math.PI * 2;
         placeOnSurface(tuft, spot.lx, spot.lz, 0.008, 0);
+      }
+      for (let f = 0; f < 4; f += 1) {
+        const spot = tryPickSpot(0.46, 0.84, 0.08);
+        if (!spot) continue;
+        placeOnSurface(buildFlowerCluster(3500 + f * 29, [0xfff6e0, 0xf4cf64], 0.9 + rand() * 0.25), spot.lx, spot.lz, 0.005, 0);
+      }
+    } else if (biome === 'autumn') {
+      // ---- Autumn Island: burnt-orange/amber/gold trees, golden tufts, fallen leaves ----
+      const autumnLeafA = { light: 0xef9f48, mid: 0xd06a30, dark: 0x8f3f22 };
+      const autumnLeafB = { light: 0xf4ca58, mid: 0xd99235, dark: 0x995823 };
+      const autumnGrass = [0x9e8238, 0xb59543, 0xc7a34d, 0x876c30];
+      const treeSpot = tryPickSpot(0.46, 0.68, 0.24, -Math.PI * 0.48);
+      if (treeSpot) {
+        const { tree, canopy } = buildLushTree(1250 + index * 97, 0.95, 0, autumnLeafA, { light: 0x765038, dark: 0x523626 });
+        placeOnSurface(tree, treeSpot.lx, treeSpot.lz, 0.025, 0.28);
+        swayTargets.push({ mesh: canopy, phase: rand() * Math.PI * 2, amp: 0.036 });
+        placedProps.push({ lx: treeSpot.lx, lz: treeSpot.lz, r: 0.34 });
+      }
+      const tree2Spot = tryPickSpot(0.48, 0.72, 0.2, -Math.PI * 0.88);
+      if (tree2Spot && farEnough(tree2Spot.lx, tree2Spot.lz, 0.56)) {
+        const { tree, canopy } = buildLushTree(1450 + index * 83, 0.76, 1, autumnLeafB, { light: 0x765038, dark: 0x523626 });
+        placeOnSurface(tree, tree2Spot.lx, tree2Spot.lz, 0.025, 0.22);
+        swayTargets.push({ mesh: canopy, phase: rand() * Math.PI * 2, amp: 0.042 });
+        placedProps.push({ lx: tree2Spot.lx, lz: tree2Spot.lz, r: 0.28 });
+      }
+      for (let b = 0; b < 3; b += 1) {
+        const spot = tryPickSpot(0.50, 0.78, 0.16);
+        if (!spot || !farEnough(spot.lx, spot.lz, 0.32)) continue;
+        const br = 0.10 + rand() * 0.09;
+        const boulder = buildSculptedBoulder(br, 0.78, 2200 + b * 23, stonePalette);
+        placeOnSurface(boulder, spot.lx, spot.lz, br * 0.22, br * 1.15);
+        placedProps.push({ lx: spot.lx, lz: spot.lz, r: br + 0.12 });
+      }
+      for (let sh = 0; sh < 2; sh += 1) {
+        const spot = tryPickSpot(0.55, 0.8, 0.12);
+        if (!spot || !farEnough(spot.lx, spot.lz, 0.26)) continue;
+        placeOnSurface(buildBush(2950 + sh * 19, 0.85, sh === 0 ? autumnLeafA : autumnLeafB), spot.lx, spot.lz, 0.02, 0.16);
+        placedProps.push({ lx: spot.lx, lz: spot.lz, r: 0.2 });
+      }
+      for (let g = 0; g < 10; g += 1) {
+        const spot = tryPickSpot(0.50, 0.90, 0.06);
+        if (!spot) continue;
+        placeOnSurface(buildGrassTuft(3300 + g * 19, 0.72 + rand() * 0.4, autumnGrass), spot.lx, spot.lz, 0.008, 0);
+      }
+      group.add(buildScatteredPetals(3450, [0xe07434, 0xf2b544, 0xc4492d, 0xd88836], 18, getTopY, getRimRadius, isClear));
+    } else if (biome === 'winter') {
+      // ---- Winter Island: snow-dusted pines, frosted boulders, snowdrifts, ice crystals ----
+      const pineSpot = tryPickSpot(0.46, 0.68, 0.24, -Math.PI * 0.46);
+      if (pineSpot) {
+        const { tree, canopy } = buildSnowPineTree(1600 + index * 31, 1.05);
+        placeOnSurface(tree, pineSpot.lx, pineSpot.lz, 0.025, 0.26);
+        swayTargets.push({ mesh: canopy, phase: rand() * Math.PI * 2, amp: 0.018 });
+        placedProps.push({ lx: pineSpot.lx, lz: pineSpot.lz, r: 0.32 });
+      }
+      const pine2Spot = tryPickSpot(0.48, 0.74, 0.2, -Math.PI * 0.86);
+      if (pine2Spot && farEnough(pine2Spot.lx, pine2Spot.lz, 0.50)) {
+        const { tree, canopy } = buildSnowPineTree(1680 + index * 19, 0.78);
+        placeOnSurface(tree, pine2Spot.lx, pine2Spot.lz, 0.025, 0.2);
+        swayTargets.push({ mesh: canopy, phase: rand() * Math.PI * 2, amp: 0.022 });
+        placedProps.push({ lx: pine2Spot.lx, lz: pine2Spot.lz, r: 0.26 });
+      }
+      // Ice crystal clusters
+      for (let ic = 0; ic < 2; ic += 1) {
+        const spot = tryPickSpot(0.48, 0.78, 0.14);
+        if (!spot || !farEnough(spot.lx, spot.lz, 0.28)) continue;
+        placeOnSurface(buildIceCrystal(2400 + ic * 37, 0.9 + rand() * 0.3), spot.lx, spot.lz, 0.012, 0.12);
+        placedProps.push({ lx: spot.lx, lz: spot.lz, r: 0.18 });
+      }
+      // Frosted grey boulders & smooth snowdrift mounds
+      for (let b = 0; b < 3; b += 1) {
+        const spot = tryPickSpot(0.48, 0.8, 0.15);
+        if (!spot || !farEnough(spot.lx, spot.lz, 0.28)) continue;
+        const br = 0.11 + rand() * 0.08;
+        placeOnSurface(buildSculptedBoulder(br, 0.72, 2500 + b * 23, stonePalette), spot.lx, spot.lz, br * 0.25, br * 1.1);
+        placedProps.push({ lx: spot.lx, lz: spot.lz, r: br + 0.1 });
+      }
+      for (let d = 0; d < 3; d += 1) {
+        const spot = tryPickSpot(0.46, 0.84, 0.1);
+        if (!spot) continue;
+        const drift = buildSculptedBoulder(0.13 + rand() * 0.05, 0.34, 2600 + d * 17, { top: 0xf4f8fb, mid: 0xdee8f2, low: 0xc2d0df });
+        placeOnSurface(drift, spot.lx, spot.lz, 0.025, 0);
+      }
+    } else if (biome === 'sakura') {
+      // ---- Sakura Island: blush-pink blossom trees, stone lantern, mossy rocks, fallen petals ----
+      const sakuraLeafA = { light: 0xf8c8d6, mid: 0xe698b0, dark: 0xb96883 };
+      const sakuraLeafB = { light: 0xfbe0e8, mid: 0xebb0c2, dark: 0xc47b94 };
+      const sakuraBark = { light: 0x5c463d, dark: 0x3e2f29 };
+      const treeSpot = tryPickSpot(0.46, 0.68, 0.24, -Math.PI * 0.45);
+      if (treeSpot) {
+        const { tree, canopy } = buildLushTree(1300 + index * 97, 0.96, 0, sakuraLeafA, sakuraBark);
+        placeOnSurface(tree, treeSpot.lx, treeSpot.lz, 0.025, 0.28);
+        swayTargets.push({ mesh: canopy, phase: rand() * Math.PI * 2, amp: 0.04 });
+        placedProps.push({ lx: treeSpot.lx, lz: treeSpot.lz, r: 0.34 });
+      }
+      const tree2Spot = tryPickSpot(0.50, 0.74, 0.2, -Math.PI * 0.88);
+      if (tree2Spot && farEnough(tree2Spot.lx, tree2Spot.lz, 0.52)) {
+        const { tree, canopy } = buildLushTree(1520 + index * 61, 0.72, 1, sakuraLeafB, sakuraBark);
+        placeOnSurface(tree, tree2Spot.lx, tree2Spot.lz, 0.025, 0.22);
+        swayTargets.push({ mesh: canopy, phase: rand() * Math.PI * 2, amp: 0.045 });
+        placedProps.push({ lx: tree2Spot.lx, lz: tree2Spot.lz, r: 0.26 });
+      }
+      // Miniature glowing stone lantern (tōrō)
+      const lanternSpot = tryPickSpot(0.44, 0.72, 0.16, Math.PI * 0.25);
+      if (lanternSpot && farEnough(lanternSpot.lx, lanternSpot.lz, 0.26)) {
+        placeOnSurface(buildStoneLantern(0.95), lanternSpot.lx, lanternSpot.lz, 0.015, 0.14);
+        placedProps.push({ lx: lanternSpot.lx, lz: lanternSpot.lz, r: 0.18 });
+      }
+      for (let b = 0; b < 3; b += 1) {
+        const spot = tryPickSpot(0.50, 0.8, 0.15);
+        if (!spot || !farEnough(spot.lx, spot.lz, 0.28)) continue;
+        const br = 0.095 + rand() * 0.08;
+        placeOnSurface(buildSculptedBoulder(br, 0.74, 2700 + b * 23, stonePalette), spot.lx, spot.lz, br * 0.22, br * 1.1);
+        placedProps.push({ lx: spot.lx, lz: spot.lz, r: br + 0.1 });
+      }
+      for (let g = 0; g < 9; g += 1) {
+        const spot = tryPickSpot(0.52, 0.90, 0.06);
+        if (!spot) continue;
+        placeOnSurface(buildGrassTuft(3400 + g * 19, 0.7 + rand() * 0.35, [0x6f8b52, 0x84a062, 0x97b374, 0x5d7746]), spot.lx, spot.lz, 0.008, 0);
+      }
+      group.add(buildScatteredPetals(3650, [0xf8c6d5, 0xfce0e8, 0xe89ab3], 22, getTopY, getRimRadius, isClear));
+    } else if (biome === 'summer') {
+      // ---- Summer / Oasis Island: warm sand, mini turquoise pond, bright green tree & flowers ----
+      const summerLeaf = { light: 0x79b858, mid: 0x4f9144, dark: 0x356934 };
+      const treeSpot = tryPickSpot(0.46, 0.68, 0.24, -Math.PI * 0.48);
+      if (treeSpot) {
+        const { tree, canopy } = buildLushTree(1380 + index * 97, 0.96, 0, summerLeaf, { light: 0x9b7752, dark: 0x735436 });
+        placeOnSurface(tree, treeSpot.lx, treeSpot.lz, 0.025, 0.28);
+        swayTargets.push({ mesh: canopy, phase: rand() * Math.PI * 2, amp: 0.038 });
+        placedProps.push({ lx: treeSpot.lx, lz: treeSpot.lz, r: 0.34 });
+      }
+      // Mini turquoise oasis pond on one flank
+      const pondSpot = tryPickSpot(0.48, 0.66, 0.28, -Math.PI * 0.88);
+      if (pondSpot && farEnough(pondSpot.lx, pondSpot.lz, 0.42)) {
+        const pondGeo = new THREE.CircleGeometry(0.24, 10);
+        pondGeo.rotateX(-Math.PI / 2);
+        const pondMat = new THREE.MeshStandardMaterial({
+          color: linearColor(0x4db5b8),
+          roughness: 0.22,
+          metalness: 0.08,
+          transparent: true,
+          opacity: 0.88
+        });
+        const pond = new THREE.Mesh(pondGeo, pondMat);
+        pond.scale.set(1.15, 1, 0.88);
+        placeOnSurface(pond, pondSpot.lx, pondSpot.lz, -0.008, 0);
+        placedProps.push({ lx: pondSpot.lx, lz: pondSpot.lz, r: 0.28 });
+        // Smooth pebbles around pond rim
+        for (let rp = 0; rp < 5; rp += 1) {
+          const ra = (rp / 5) * Math.PI * 2 + 0.2;
+          const px = pondSpot.lx + Math.cos(ra) * 0.25;
+          const pz = pondSpot.lz + Math.sin(ra) * 0.20;
+          if (Math.hypot(px, pz) < getRimRadius(Math.atan2(pz, px)) * 0.94 && isClear(px, pz, 0.04)) {
+            placeOnSurface(buildSculptedBoulder(0.048 + rand() * 0.025, 0.55, 2800 + rp * 13, stonePalette), px, pz, 0.014, 0);
+          }
+        }
+      }
+      for (let g = 0; g < 8; g += 1) {
+        const spot = tryPickSpot(0.56, 0.90, 0.06);
+        if (!spot || !farEnough(spot.lx, spot.lz, 0.14)) continue;
+        placeOnSurface(buildGrassTuft(3750 + g * 17, 0.72 + rand() * 0.35, [0x619947, 0x7cb357, 0x93c469, 0x4c7c39]), spot.lx, spot.lz, 0.008, 0);
+      }
+      for (let f = 0; f < 4; f += 1) {
+        const spot = tryPickSpot(0.48, 0.82, 0.08);
+        if (!spot || !farEnough(spot.lx, spot.lz, 0.16)) continue;
+        placeOnSurface(buildFlowerCluster(3850 + f * 31, [0xf27d52, 0xf7cf52, 0xfff5de], 0.92), spot.lx, spot.lz, 0.005, 0);
       }
     } else {
       // ---- Arid Island Props: ONLY dry earth, layered rock outcrops, boulders, pebbles ----
@@ -969,12 +1330,12 @@
   // wooden rungs, steep ~72° lean, and zero clipping!
   // ---------------------------------------------------------------------------
   const islandSpecs = [
-    { id: 'home',       type: 'lush', scale: 1.05, pos: { x:  0.68, y:  6.60, z:  0.00 } },
-    { id: 'about',      type: 'arid', scale: 0.98, pos: { x: -0.82, y:  3.95, z:  1.96 } },
-    { id: 'what-i-do',  type: 'lush', scale: 1.02, pos: { x:  0.74, y:  1.30, z:  3.92 } },
-    { id: 'projects',   type: 'arid', scale: 1.03, pos: { x: -0.78, y: -1.35, z:  5.88 } },
-    { id: 'background', type: 'lush', scale: 0.97, pos: { x:  0.72, y: -4.00, z:  7.84 } },
-    { id: 'contact',    type: 'arid', scale: 1.00, pos: { x: -0.76, y: -6.65, z:  9.80 } }
+    { id: 'home',       type: 'spring', scale: 1.05, pos: { x:  0.68, y:  6.60, z:  0.00 } },
+    { id: 'about',      type: 'arid',   scale: 0.98, pos: { x: -0.82, y:  3.95, z:  1.96 } },
+    { id: 'what-i-do',  type: 'autumn', scale: 1.02, pos: { x:  0.74, y:  1.30, z:  3.92 } },
+    { id: 'projects',   type: 'winter', scale: 1.03, pos: { x: -0.78, y: -1.35, z:  5.88 } },
+    { id: 'background', type: 'sakura', scale: 0.97, pos: { x:  0.72, y: -4.00, z:  7.84 } },
+    { id: 'contact',    type: 'summer', scale: 1.00, pos: { x: -0.76, y: -6.65, z:  9.80 } }
   ];
 
   // Pre-compute approximate rim clearance zones so no trees/boulders spawn where ladders land
