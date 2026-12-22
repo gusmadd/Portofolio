@@ -889,6 +889,34 @@
   }
 
   const skillTags = Array.from(document.querySelectorAll('.skill-tag'));
+  const positionSkillTip = (tag) => {
+    const tip = tag.querySelector('.skill-tip');
+    if (!tip) return;
+    tip.classList.remove('is-below');
+    tip.style.setProperty('--tip-shift-x', '0px');
+
+    const tagRect = tag.getBoundingClientRect();
+    const tipHeight = Math.max(tip.offsetHeight, 160);
+    const tipWidth = tip.offsetWidth || Math.min(360, window.innerWidth * 0.82);
+    const navOffset = (navbar ? navbar.offsetHeight : 74) + 14;
+    const spaceAbove = tagRect.top - navOffset;
+    const spaceBelow = window.innerHeight - tagRect.bottom - 14;
+
+    if (spaceAbove < tipHeight + 12 && spaceBelow > spaceAbove) {
+      tip.classList.add('is-below');
+    }
+
+    const edgePad = 14;
+    const desiredLeft = tagRect.left;
+    let shiftX = 0;
+    if (desiredLeft + tipWidth > window.innerWidth - edgePad) {
+      shiftX = (window.innerWidth - edgePad) - (desiredLeft + tipWidth);
+    }
+    if (desiredLeft + shiftX < edgePad) {
+      shiftX = edgePad - desiredLeft;
+    }
+    tip.style.setProperty('--tip-shift-x', `${Math.round(shiftX)}px`);
+  };
   const closeSkillTags = (except) => {
     skillTags.forEach((tag) => {
       if (tag !== except) {
@@ -898,20 +926,63 @@
     });
   };
   skillTags.forEach((tag) => {
+    tag.addEventListener('pointerenter', () => positionSkillTip(tag));
+    tag.addEventListener('focus', () => positionSkillTip(tag));
     tag.addEventListener('click', (event) => {
       event.stopPropagation();
       const shouldOpen = !tag.classList.contains('is-open');
       closeSkillTags();
       if (shouldOpen) {
+        positionSkillTip(tag);
         tag.classList.add('is-open');
         tag.setAttribute('aria-expanded', 'true');
       }
     });
   });
+  const refreshActiveSkillTips = () => {
+    skillTags.forEach((tag) => {
+      if (tag.classList.contains('is-open') || tag.matches(':hover') || tag.matches(':focus-visible')) {
+        positionSkillTip(tag);
+      }
+    });
+  };
+  window.addEventListener('scroll', refreshActiveSkillTips, { passive: true });
+  window.addEventListener('resize', refreshActiveSkillTips);
   document.addEventListener('click', () => closeSkillTags());
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') closeSkillTags();
   });
+
+  if (finePointer && !reducedMotion) {
+    document.querySelectorAll('.portrait-frame').forEach((frame) => {
+      const resetTilt = () => {
+        frame.classList.remove('is-tilting');
+        frame.style.transform = '';
+        frame.style.setProperty('--glare-opacity', '0');
+        frame.style.setProperty('--img-shift-x', '0px');
+        frame.style.setProperty('--img-shift-y', '0px');
+        frame.style.setProperty('--img-scale', '1');
+      };
+      frame.addEventListener('pointermove', (event) => {
+        const rect = frame.getBoundingClientRect();
+        const px = (event.clientX - rect.left) / Math.max(1, rect.width);
+        const py = (event.clientY - rect.top) / Math.max(1, rect.height);
+        const tiltY = (px - 0.5) * 14;
+        const tiltX = (0.5 - py) * 12;
+        frame.classList.add('is-tilting');
+        frame.style.transform = `perspective(900px) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg) translateY(-4px)`;
+        frame.style.setProperty('--tilt-shadow-x', `${Math.round((0.5 - px) * 26)}px`);
+        frame.style.setProperty('--tilt-shadow-y', `${Math.round((0.5 - py) * 24 + 14)}px`);
+        frame.style.setProperty('--glare-x', `${Math.round(px * 100)}%`);
+        frame.style.setProperty('--glare-y', `${Math.round(py * 100)}%`);
+        frame.style.setProperty('--glare-opacity', '0.9');
+        frame.style.setProperty('--img-shift-x', `${((0.5 - px) * 10).toFixed(1)}px`);
+        frame.style.setProperty('--img-shift-y', `${((0.5 - py) * 10).toFixed(1)}px`);
+        frame.style.setProperty('--img-scale', '1.05');
+      });
+      frame.addEventListener('pointerleave', resetTilt);
+    });
+  }
 
   const practiceRows = Array.from(document.querySelectorAll('.practice-row'));
   practiceRows.forEach((row) => {

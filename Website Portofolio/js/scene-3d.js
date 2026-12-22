@@ -1082,6 +1082,7 @@
         const bush = buildBush(2900 + index * 43 + sh * 19, 0.8 + rand() * 0.32);
         bush.rotation.y = rand() * Math.PI * 2;
         placeOnSurface(bush, spot.lx, spot.lz, 0.02, 0.16);
+        swayTargets.push({ mesh: bush, phase: rand() * Math.PI * 2, amp: 0.028 });
         placedProps.push({ lx: spot.lx, lz: spot.lz, r: 0.2 });
       }
       for (let g = 0; g < 11; g += 1) {
@@ -1090,6 +1091,7 @@
         const tuft = buildGrassTuft(3200 + index * 71 + g * 19, 0.72 + rand() * 0.45);
         tuft.rotation.y = rand() * Math.PI * 2;
         placeOnSurface(tuft, spot.lx, spot.lz, 0.008, 0);
+        swayTargets.push({ mesh: tuft, phase: rand() * Math.PI * 2, amp: 0.085 });
       }
       for (let f = 0; f < 4; f += 1) {
         const spot = tryPickSpot(0.46, 0.84, 0.08);
@@ -1132,7 +1134,9 @@
       for (let g = 0; g < 10; g += 1) {
         const spot = tryPickSpot(0.50, 0.90, 0.06);
         if (!spot) continue;
-        placeOnSurface(buildGrassTuft(3300 + g * 19, 0.72 + rand() * 0.4, autumnGrass), spot.lx, spot.lz, 0.008, 0);
+        const tuft = buildGrassTuft(3300 + g * 19, 0.72 + rand() * 0.4, autumnGrass);
+        placeOnSurface(tuft, spot.lx, spot.lz, 0.008, 0);
+        swayTargets.push({ mesh: tuft, phase: rand() * Math.PI * 2, amp: 0.095 });
       }
       group.add(buildScatteredPetals(3450, [0xe07434, 0xf2b544, 0xc4492d, 0xd88836], 18, getTopY, getRimRadius, isClear));
     } else if (biome === 'winter') {
@@ -1207,7 +1211,9 @@
       for (let g = 0; g < 9; g += 1) {
         const spot = tryPickSpot(0.52, 0.90, 0.06);
         if (!spot) continue;
-        placeOnSurface(buildGrassTuft(3400 + g * 19, 0.7 + rand() * 0.35, [0x6f8b52, 0x84a062, 0x97b374, 0x5d7746]), spot.lx, spot.lz, 0.008, 0);
+        const tuft = buildGrassTuft(3400 + g * 19, 0.7 + rand() * 0.35, [0x6f8b52, 0x84a062, 0x97b374, 0x5d7746]);
+        placeOnSurface(tuft, spot.lx, spot.lz, 0.008, 0);
+        swayTargets.push({ mesh: tuft, phase: rand() * Math.PI * 2, amp: 0.075 });
       }
       group.add(buildScatteredPetals(3650, [0xf8c6d5, 0xfce0e8, 0xe89ab3], 22, getTopY, getRimRadius, isClear));
     } else if (biome === 'summer') {
@@ -1235,6 +1241,21 @@
         const pond = new THREE.Mesh(pondGeo, pondMat);
         pond.scale.set(1.15, 1, 0.88);
         placeOnSurface(pond, pondSpot.lx, pondSpot.lz, -0.008, 0);
+        // Subtle animated water shimmer ripple rings
+        for (let rr = 0; rr < 2; rr += 1) {
+          const ringGeo = new THREE.RingGeometry(0.055, 0.072, 16);
+          ringGeo.rotateX(-Math.PI / 2);
+          const ringMat = new THREE.MeshBasicMaterial({
+            color: linearColor(0xe6fafa),
+            transparent: true,
+            opacity: 0.48,
+            depthWrite: false
+          });
+          const ring = new THREE.Mesh(ringGeo, ringMat);
+          ring.position.set(pondSpot.lx + (rr === 0 ? -0.04 : 0.05), getTopY(pondSpot.lx, pondSpot.lz) + 0.014, pondSpot.lz + (rr === 0 ? 0.02 : -0.03));
+          group.add(ring);
+          swayTargets.push({ mesh: ring, ripple: true, phase: rr * Math.PI });
+        }
         placedProps.push({ lx: pondSpot.lx, lz: pondSpot.lz, r: 0.28 });
         // Smooth pebbles around pond rim
         for (let rp = 0; rp < 5; rp += 1) {
@@ -1305,6 +1326,252 @@
 
     world.add(group);
 
+    // ---- Per-island realistic ambient weather & wind particles ----
+    const weather = { particles: [], windStreaks: [] };
+    const weatherGroup = new THREE.Group();
+    group.add(weatherGroup);
+
+    const makeSoftDiscTexture = (rgbaInner, rgbaMid) => {
+      const c = document.createElement('canvas');
+      c.width = 64;
+      c.height = 64;
+      const ctx = c.getContext('2d');
+      const g = ctx.createRadialGradient(32, 32, 2, 32, 32, 30);
+      g.addColorStop(0, rgbaInner);
+      g.addColorStop(0.55, rgbaMid);
+      g.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 64, 64);
+      return new THREE.CanvasTexture(c);
+    };
+
+    const addWindStreak = (colorHex, maxOpacity, speedMin, speedMax, yMin, yMax) => {
+      const len = 0.52 + rand() * 0.42;
+      const curvePts = [
+        new THREE.Vector3(-len * 0.5, 0, 0),
+        new THREE.Vector3(-len * 0.16, 0.055 * (rand() > 0.5 ? 1 : -1), 0.04),
+        new THREE.Vector3(len * 0.18, -0.035 * (rand() > 0.5 ? 1 : -1), -0.03),
+        new THREE.Vector3(len * 0.5, 0.015, 0)
+      ];
+      const curve = new THREE.CatmullRomCurve3(curvePts);
+      const geo = new THREE.TubeGeometry(curve, 10, 0.0085, 4, false);
+      const mat = new THREE.MeshBasicMaterial({
+        color: linearColor(colorHex),
+        transparent: true,
+        opacity: 0,
+        depthWrite: false
+      });
+      const mesh = new THREE.Mesh(geo, mat);
+      const startY = lerp(yMin, yMax, rand());
+      mesh.position.set(lerp(-1.4, 1.4, rand()), startY, lerp(-0.6, 0.85, rand()));
+      weatherGroup.add(mesh);
+      weather.windStreaks.push({
+        mesh,
+        mat,
+        maxOpacity,
+        speed: lerp(speedMin, speedMax, rand()),
+        baseY: startY,
+        phase: rand() * Math.PI * 2,
+        ampY: 0.04 + rand() * 0.04,
+        span: 1.55
+      });
+    };
+
+    if (biome === 'winter') {
+      // Crisp falling snowflakes around & directly over the character
+      const snowTex = makeSoftDiscTexture('rgba(255,255,255,0.98)', 'rgba(226,238,250,0.68)');
+      const flakeCount = 46;
+      for (let i = 0; i < flakeCount; i += 1) {
+        const s = 0.045 + rand() * 0.055;
+        const mat = new THREE.SpriteMaterial({
+          map: snowTex,
+          transparent: true,
+          opacity: 0.65 + rand() * 0.3,
+          depthWrite: false
+        });
+        const sp = new THREE.Sprite(mat);
+        sp.scale.set(s, s, 1);
+        const startX = (rand() - 0.5) * 2.5;
+        const startY = 0.1 + rand() * 2.15;
+        const startZ = (rand() - 0.5) * 2.1;
+        sp.position.set(startX, startY, startZ);
+        weatherGroup.add(sp);
+        weather.particles.push({
+          mesh: sp,
+          kind: 'snow',
+          baseX: startX,
+          yMin: 0.08,
+          yMax: 2.35,
+          fallSpeed: 0.34 + rand() * 0.32,
+          driftX: 0.08 + rand() * 0.14,
+          swayAmp: 0.08 + rand() * 0.12,
+          swayFreq: 1.1 + rand() * 1.2,
+          phase: rand() * Math.PI * 2
+        });
+      }
+      for (let w = 0; w < 3; w += 1) {
+        addWindStreak(0xeaf2fa, 0.24, 0.65, 1.05, 0.45, 1.45);
+      }
+    } else if (biome === 'spring') {
+      // Gentle lush breeze ribbons + floating pollen / tiny fresh leaf specks
+      const leafColors = [0x8eb864, 0xa8cf72, 0xeef5d8, 0x76a251];
+      const leafGeo = new THREE.PlaneGeometry(0.052, 0.032);
+      for (let i = 0; i < 18; i += 1) {
+        const mat = new THREE.MeshBasicMaterial({
+          color: linearColor(leafColors[i % leafColors.length]),
+          side: THREE.DoubleSide,
+          transparent: true,
+          opacity: 0.85,
+          depthWrite: false
+        });
+        const m = new THREE.Mesh(leafGeo, mat);
+        m.position.set((rand() - 0.5) * 2.4, 0.25 + rand() * 1.6, (rand() - 0.5) * 1.9);
+        weatherGroup.add(m);
+        weather.particles.push({
+          mesh: m,
+          kind: 'breeze',
+          yMin: 0.15,
+          yMax: 1.9,
+          driftX: 0.52 + rand() * 0.46,
+          fallSpeed: 0.04 + rand() * 0.09,
+          swayAmp: 0.12 + rand() * 0.1,
+          swayFreq: 1.6 + rand() * 1.3,
+          spinSpeed: 1.8 + rand() * 2.6,
+          phase: rand() * Math.PI * 2,
+          xSpan: 1.45
+        });
+      }
+      for (let w = 0; w < 5; w += 1) {
+        addWindStreak(0xdce8cc, 0.34, 0.92, 1.55, 0.36, 1.42);
+      }
+    } else if (biome === 'autumn') {
+      // Tumbling orange/amber/red autumn leaves + brisk gust streaks
+      const leafColors = [0xe47434, 0xf2b544, 0xc74b2c, 0xd88c38];
+      const leafGeo = new THREE.PlaneGeometry(0.064, 0.042);
+      for (let i = 0; i < 24; i += 1) {
+        const mat = new THREE.MeshBasicMaterial({
+          color: linearColor(leafColors[i % leafColors.length]),
+          side: THREE.DoubleSide,
+          transparent: true,
+          opacity: 0.92,
+          depthWrite: false
+        });
+        const m = new THREE.Mesh(leafGeo, mat);
+        m.position.set((rand() - 0.5) * 2.5, 0.16 + rand() * 2.0, (rand() - 0.5) * 2.0);
+        weatherGroup.add(m);
+        weather.particles.push({
+          mesh: m,
+          kind: 'leaf',
+          yMin: 0.12,
+          yMax: 2.15,
+          fallSpeed: 0.28 + rand() * 0.24,
+          driftX: 0.32 + rand() * 0.34,
+          swayAmp: 0.18 + rand() * 0.14,
+          swayFreq: 1.5 + rand() * 1.2,
+          spinSpeed: 2.2 + rand() * 3.0,
+          phase: rand() * Math.PI * 2,
+          xSpan: 1.4
+        });
+      }
+      for (let w = 0; w < 4; w += 1) {
+        addWindStreak(0xf0d2a8, 0.32, 0.95, 1.5, 0.35, 1.4);
+      }
+    } else if (biome === 'sakura') {
+      // Drifting blush-pink sakura petals
+      const petalColors = [0xf8c6d5, 0xfce0e8, 0xe89ab3, 0xf5b3c6];
+      const petalGeo = new THREE.CircleGeometry(0.028, 5);
+      for (let i = 0; i < 28; i += 1) {
+        const mat = new THREE.MeshBasicMaterial({
+          color: linearColor(petalColors[i % petalColors.length]),
+          side: THREE.DoubleSide,
+          transparent: true,
+          opacity: 0.9,
+          depthWrite: false
+        });
+        const m = new THREE.Mesh(petalGeo, mat);
+        m.scale.set(1.25, 0.85, 1);
+        m.position.set((rand() - 0.5) * 2.5, 0.14 + rand() * 2.1, (rand() - 0.5) * 2.0);
+        weatherGroup.add(m);
+        weather.particles.push({
+          mesh: m,
+          kind: 'leaf',
+          yMin: 0.1,
+          yMax: 2.2,
+          fallSpeed: 0.22 + rand() * 0.19,
+          driftX: 0.28 + rand() * 0.26,
+          swayAmp: 0.2 + rand() * 0.14,
+          swayFreq: 1.4 + rand() * 1.0,
+          spinSpeed: 2.0 + rand() * 2.6,
+          phase: rand() * Math.PI * 2,
+          xSpan: 1.4
+        });
+      }
+      for (let w = 0; w < 3; w += 1) {
+        addWindStreak(0xf9dce6, 0.28, 0.72, 1.18, 0.38, 1.38);
+      }
+    } else if (biome === 'arid') {
+      // Warm drifting sandstone dust motes & dry desert wind wisps
+      const dustTex = makeSoftDiscTexture('rgba(222,190,148,0.72)', 'rgba(196,158,118,0.34)');
+      for (let i = 0; i < 20; i += 1) {
+        const s = 0.055 + rand() * 0.065;
+        const mat = new THREE.SpriteMaterial({
+          map: dustTex,
+          transparent: true,
+          opacity: 0.32 + rand() * 0.26,
+          depthWrite: false
+        });
+        const sp = new THREE.Sprite(mat);
+        sp.scale.set(s * 1.3, s, 1);
+        sp.position.set((rand() - 0.5) * 2.5, 0.18 + rand() * 1.35, (rand() - 0.5) * 2.0);
+        weatherGroup.add(sp);
+        weather.particles.push({
+          mesh: sp,
+          kind: 'breeze',
+          yMin: 0.15,
+          yMax: 1.55,
+          driftX: 0.44 + rand() * 0.38,
+          fallSpeed: -0.02 + rand() * 0.05,
+          swayAmp: 0.08 + rand() * 0.08,
+          swayFreq: 1.2 + rand() * 1.0,
+          spinSpeed: 0,
+          phase: rand() * Math.PI * 2,
+          xSpan: 1.45
+        });
+      }
+      for (let w = 0; w < 3; w += 1) {
+        addWindStreak(0xdfbe96, 0.28, 0.85, 1.35, 0.28, 1.1);
+      }
+    } else if (biome === 'summer') {
+      // Warm sunlit golden motes drifting lazily over sand & turquoise oasis
+      const moteTex = makeSoftDiscTexture('rgba(255,244,196,0.95)', 'rgba(247,208,112,0.42)');
+      for (let i = 0; i < 16; i += 1) {
+        const s = 0.045 + rand() * 0.042;
+        const mat = new THREE.SpriteMaterial({
+          map: moteTex,
+          transparent: true,
+          opacity: 0.5 + rand() * 0.3,
+          depthWrite: false
+        });
+        const sp = new THREE.Sprite(mat);
+        sp.scale.set(s, s, 1);
+        sp.position.set((rand() - 0.5) * 2.2, 0.22 + rand() * 1.45, (rand() - 0.5) * 1.8);
+        weatherGroup.add(sp);
+        weather.particles.push({
+          mesh: sp,
+          kind: 'float',
+          baseY: sp.position.y,
+          baseX: sp.position.x,
+          ampY: 0.12 + rand() * 0.12,
+          ampX: 0.08 + rand() * 0.1,
+          freq: 0.9 + rand() * 0.9,
+          phase: rand() * Math.PI * 2
+        });
+      }
+      for (let w = 0; w < 2; w += 1) {
+        addWindStreak(0xfff1cc, 0.24, 0.55, 0.88, 0.38, 1.2);
+      }
+    }
+
     return {
       group,
       type: spec.type,
@@ -1320,7 +1587,8 @@
       },
       getWorldOuterRimRadius: (angle) => getRimRadius(angle) * capOverhang * spec.scale,
       swayTargets,
-      crumbTargets
+      crumbTargets,
+      weather
     };
   }
 
@@ -1764,6 +2032,35 @@
     neck.position.y = 0.245;
     spine.add(neck);
 
+    // Flowing Explorer Scarf (makes breeze/gusts unmistakably visible on character!)
+    const scarfMat = makeMat(0xc85d40, 0.88);
+    const scarfCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.088, 0.098, 0.048, 8), scarfMat);
+    scarfCollar.position.set(0, 0.228, 0.0);
+    scarfCollar.scale.set(1.06, 1, 0.96);
+    spine.add(scarfCollar);
+
+    // Multi-segment hinged scarf tail trailing from right-rear collar (+X/back-right so visible in 3/4 view!)
+    const scarfSegments = [];
+    const scarfAnchor = new THREE.Group();
+    scarfAnchor.position.set(0.065, 0.222, -0.045);
+    scarfAnchor.rotation.set(0.18, 0.25, 0.55);
+    spine.add(scarfAnchor);
+    let scarfParent = scarfAnchor;
+    const segLen = 0.072;
+    for (let s = 0; s < 4; s += 1) {
+      const segGroup = new THREE.Group();
+      if (s > 0) segGroup.position.set(segLen * 0.96, 0, 0);
+      const segWidth = 0.052 - s * 0.004;
+      const segGeo = new THREE.BoxGeometry(segLen, 0.016, segWidth);
+      const segMesh = new THREE.Mesh(segGeo, scarfMat);
+      segMesh.position.set(segLen * 0.5, 0, 0);
+      segMesh.castShadow = true;
+      segGroup.add(segMesh);
+      scarfParent.add(segGroup);
+      scarfSegments.push(segGroup);
+      scarfParent = segGroup;
+    }
+
     const head = new THREE.Group();
     head.position.set(0, 0.345, 0.01);
     spine.add(head);
@@ -1783,13 +2080,100 @@
     hairBack.rotation.x = 0.16;
     head.add(hairBack);
 
-    // Front hair tufts / bangs
-    [[-0.05, 0.09, 0.085, 0.22], [0.02, 0.10, 0.095, -0.15], [0.07, 0.075, 0.08, -0.35]].forEach(([x, y, z, rz]) => {
-      const tuft = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.09, 5), hairMat);
-      tuft.position.set(x, y, z);
-      tuft.rotation.set(0.9, 0, rz);
-      head.add(tuft);
+    // Root-pivoted hair tufts / bangs (sway visibly from the scalp in wind!)
+    const hairTufts = [];
+    [
+      { pos: [-0.048, 0.098, 0.068], rx: 1.05, rz: 0.25, r: 0.042, h: 0.11 },
+      { pos: [ 0.015, 0.106, 0.078], rx: 1.02, rz: -0.18, r: 0.044, h: 0.12 },
+      { pos: [ 0.068, 0.088, 0.064], rx: 0.98, rz: -0.42, r: 0.040, h: 0.105 },
+      { pos: [-0.102, 0.065, 0.01],  rx: 0.15, rz: 0.85,  r: 0.036, h: 0.115 },
+      { pos: [ 0.102, 0.065, 0.01],  rx: 0.15, rz: -0.85, r: 0.036, h: 0.115 },
+      { pos: [ 0.00,  0.126, -0.02], rx: -0.55, rz: 0.12, r: 0.042, h: 0.12 }
+    ].forEach((spec, idx) => {
+      const pivot = new THREE.Group();
+      pivot.position.set(spec.pos[0], spec.pos[1], spec.pos[2]);
+      pivot.rotation.set(spec.rx, 0, spec.rz);
+      const cone = new THREE.Mesh(new THREE.ConeGeometry(spec.r, spec.h, 5), hairMat);
+      cone.position.y = spec.h * 0.45; // pivot from root!
+      pivot.add(cone);
+      head.add(pivot);
+      hairTufts.push({ mesh: pivot, baseRX: spec.rx, baseRZ: spec.rz, phase: idx * 0.85 });
     });
+
+    // Crisp visible snow accumulation caps seated CLEANLY ON TOP of hair, shoulders & bedroll!
+    const snowMat = new THREE.MeshStandardMaterial({
+      color: linearColor(0xffffff),
+      emissive: linearColor(0xcbdcef),
+      emissiveIntensity: 0.28,
+      roughness: 0.78,
+      metalness: 0.0,
+      transparent: true,
+      opacity: 0,
+      flatShading: true
+    });
+    const headSnow = new THREE.Mesh(new THREE.IcosahedronGeometry(0.124, 1), snowMat);
+    headSnow.scale.set(1.06, 0.44, 1.04);
+    headSnow.position.set(0, 0.136, -0.016);
+    head.add(headSnow);
+
+    [-0.145, 0.145].forEach((sx) => {
+      const shSnow = new THREE.Mesh(new THREE.SphereGeometry(0.056, 7, 5), snowMat);
+      shSnow.scale.set(1.08, 0.46, 0.96);
+      shSnow.position.set(sx, 0.236, 0.0);
+      spine.add(shSnow);
+    });
+
+    // Snow cap perched cleanly on top of the rolled bedroll on the backpack
+    const packSnow = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.042, 0.19, 7), snowMat);
+    packSnow.rotation.z = Math.PI / 2;
+    packSnow.scale.set(0.65, 1, 1.05);
+    packSnow.position.set(0, 0.172, -0.008);
+    backpack.add(packSnow);
+
+    // Subtle snow dusting on scarf collar too!
+    const scarfSnow = new THREE.Mesh(new THREE.TorusGeometry(0.072, 0.016, 5, 10), snowMat);
+    scarfSnow.rotation.x = Math.PI / 2;
+    scarfSnow.position.set(0, 0.248, -0.005);
+    spine.add(scarfSnow);
+
+    // Visible cold breath puff sprite in front of character mouth (winter only)
+    const breathCanvas = document.createElement('canvas');
+    breathCanvas.width = 64;
+    breathCanvas.height = 64;
+    const bctx = breathCanvas.getContext('2d');
+    const bg = bctx.createRadialGradient(32, 32, 2, 32, 32, 28);
+    bg.addColorStop(0, 'rgba(255,255,255,0.92)');
+    bg.addColorStop(0.45, 'rgba(225,240,255,0.55)');
+    bg.addColorStop(1, 'rgba(255,255,255,0)');
+    bctx.fillStyle = bg;
+    bctx.fillRect(0, 0, 64, 64);
+    const breathMat = new THREE.SpriteMaterial({
+      map: new THREE.CanvasTexture(breathCanvas),
+      transparent: true,
+      opacity: 0,
+      depthWrite: false
+    });
+    const breathSprite = new THREE.Sprite(breathMat);
+    breathSprite.position.set(0, -0.03, 0.175);
+    breathSprite.scale.set(0.11, 0.11, 1);
+    head.add(breathSprite);
+
+    // Tiny impact burst pool on character body when snow/leaf/dust hits!
+    const impactPuffs = [];
+    const puffTex = new THREE.CanvasTexture(breathCanvas);
+    for (let ip = 0; ip < 6; ip += 1) {
+      const pMat = new THREE.SpriteMaterial({
+        map: puffTex,
+        color: linearColor(0xffffff),
+        transparent: true,
+        opacity: 0,
+        depthWrite: false
+      });
+      const pSp = new THREE.Sprite(pMat);
+      pSp.visible = false;
+      world.add(pSp);
+      impactPuffs.push({ mesh: pSp, mat: pMat, life: 0, maxLife: 0.45, vel: new THREE.Vector3() });
+    }
 
     // Ears
     [-0.12, 0.12].forEach((ex) => {
@@ -1928,7 +2312,14 @@
       leftArm,
       rightArm,
       leftLeg,
-      rightLeg
+      rightLeg,
+      hairTufts,
+      scarfAnchor,
+      scarfSegments,
+      snowMat,
+      breathSprite,
+      breathMat,
+      impactPuffs
     };
   }
 
@@ -2463,17 +2854,177 @@
     // Gentle parallax drift on mouse move (camera-based so Z-staircase never swings!)
     currentCamOffsetX += (targetCamOffsetX - currentCamOffsetX) * Math.min(1, delta * 4.2);
 
-    // Subtle organic life: swaying tree canopies + bobbing floating rock crumbs
+    // Subtle organic life: swaying tree canopies/grass, pond ripples, bobbing rock crumbs & seasonal weather!
+    const activeIsland = islands[activePageIndex] || islands[0];
+    const activeBiome = activeIsland ? activeIsland.type : 'spring';
+    const windByBiome = { spring: 1.45, autumn: 1.65, sakura: 1.25, arid: 1.15, summer: 0.78, winter: 0.95 };
+    const activeWind = windByBiome[activeBiome] || 1.0;
+
+    // Character head & torso center in world space for real particle collisions!
+    const charHeadWorld = new THREE.Vector3();
+    char.head.getWorldPosition(charHeadWorld);
+    const charLocalInActive = activeIsland
+      ? activeIsland.group.worldToLocal(charHeadWorld.clone())
+      : new THREE.Vector3();
+
+    const spawnImpactPuff = (worldPos, colorHex = 0xffffff, size = 0.11, life = 0.42) => {
+      const puff = char.impactPuffs.find((p) => p.life <= 0);
+      if (!puff) return;
+      puff.mesh.position.copy(world.worldToLocal(worldPos.clone()));
+      puff.mesh.scale.set(size, size, 1);
+      puff.mat.color.copy(linearColor(colorHex));
+      puff.mat.opacity = 0.85;
+      puff.mesh.visible = true;
+      puff.life = life;
+      puff.maxLife = life;
+      puff.vel.set((Math.random() - 0.5) * 0.28, 0.22 + Math.random() * 0.18, (Math.random() - 0.5) * 0.18);
+    };
+
+    // Advance active impact puff particles
+    char.impactPuffs.forEach((p) => {
+      if (p.life <= 0) return;
+      p.life -= delta;
+      if (p.life <= 0) {
+        p.mesh.visible = false;
+        p.mat.opacity = 0;
+        return;
+      }
+      const k = p.life / p.maxLife;
+      p.mesh.position.addScaledVector(p.vel, delta);
+      p.vel.y -= 0.45 * delta;
+      const sc = 0.08 + (1 - k) * 0.12;
+      p.mesh.scale.set(sc, sc, 1);
+      p.mat.opacity = k * 0.78;
+    });
+
     islands.forEach((isl) => {
+      const islWind = windByBiome[isl.type] || 1;
+      const gust = 0.78 + 0.42 * Math.sin(tSec * 0.95 + isl.pos.y * 0.5) + 0.2 * Math.sin(tSec * 2.4);
+      const isCurrentIsl = isl === activeIsland;
       isl.swayTargets.forEach((sw) => {
-        sw.mesh.rotation.z = Math.sin(tSec * 1.1 + sw.phase) * sw.amp;
-        sw.mesh.rotation.x = Math.cos(tSec * 0.85 + sw.phase * 1.3) * sw.amp * 0.65;
+        if (sw.ripple) {
+          const rp = ((tSec * 0.48 + sw.phase) % 1);
+          sw.mesh.scale.setScalar(0.55 + rp * 2.15);
+          sw.mesh.material.opacity = (1 - rp) * 0.45;
+          return;
+        }
+        sw.mesh.rotation.z = Math.sin(tSec * (1.25 + islWind * 0.45) + sw.phase) * sw.amp * islWind * gust;
+        sw.mesh.rotation.x = Math.cos(tSec * 0.95 + sw.phase * 1.3) * sw.amp * 0.6 * islWind;
       });
       isl.crumbTargets.forEach((cr) => {
         cr.mesh.position.y = cr.baseY + Math.sin(tSec * cr.speed + cr.phase) * cr.amp;
         cr.mesh.rotation.y = cr.baseRotY + Math.sin(tSec * 0.4 + cr.phase) * 0.08;
       });
+      // Update per-island weather particles & real collisions with the character!
+      if (isl.weather) {
+        isl.weather.particles.forEach((pt) => {
+          if (pt.kind === 'snow') {
+            pt.mesh.position.y -= pt.fallSpeed * delta;
+            pt.mesh.position.x = pt.baseX + Math.sin(tSec * pt.swayFreq + pt.phase) * pt.swayAmp + Math.sin(tSec * 0.45) * 0.08;
+            // Real snowflake hit against character head/shoulders!
+            if (isCurrentIsl && Math.abs(activePageIndex - journeyPosition) < 0.28) {
+              const dx = pt.mesh.position.x - charLocalInActive.x;
+              const dy = pt.mesh.position.y - charLocalInActive.y;
+              const dz = pt.mesh.position.z - charLocalInActive.z;
+              if (Math.abs(dx) < 0.22 && Math.abs(dz) < 0.22 && dy > -0.14 && dy < 0.14) {
+                const hitWorld = isl.group.localToWorld(pt.mesh.position.clone());
+                spawnImpactPuff(hitWorld, 0xffffff, 0.09, 0.36);
+                pt.mesh.position.y = pt.yMax;
+                pt.baseX = (Math.random() - 0.5) * 1.8;
+              }
+            }
+            if (pt.mesh.position.y < pt.yMin) {
+              pt.mesh.position.y = pt.yMax;
+            }
+          } else if (pt.kind === 'leaf') {
+            pt.mesh.position.y -= pt.fallSpeed * delta;
+            pt.mesh.position.x += pt.driftX * delta * (0.7 + 0.4 * Math.sin(tSec * 0.8 + pt.phase));
+            pt.mesh.position.z += Math.sin(tSec * pt.swayFreq + pt.phase) * pt.swayAmp * delta * 2.2;
+            pt.mesh.rotation.x += pt.spinSpeed * delta;
+            pt.mesh.rotation.z += pt.spinSpeed * 0.72 * delta;
+            // Leaf / sakura petal brushes & deflects off the character!
+            if (isCurrentIsl && Math.abs(activePageIndex - journeyPosition) < 0.28) {
+              const dx = pt.mesh.position.x - charLocalInActive.x;
+              const dy = pt.mesh.position.y - charLocalInActive.y;
+              const dz = pt.mesh.position.z - charLocalInActive.z;
+              if (Math.abs(dx) < 0.24 && Math.abs(dz) < 0.24 && dy > -0.28 && dy < 0.16) {
+                pt.mesh.position.x += (dx >= 0 ? 1 : -1) * 0.12;
+                pt.mesh.position.z += 0.10;
+                pt.mesh.rotation.z += 0.8;
+                const hitWorld = isl.group.localToWorld(pt.mesh.position.clone());
+                spawnImpactPuff(hitWorld, isl.type === 'sakura' ? 0xfce0e8 : 0xf4c45c, 0.065, 0.26);
+              }
+            }
+            if (pt.mesh.position.y < pt.yMin || pt.mesh.position.x > pt.xSpan) {
+              pt.mesh.position.y = pt.yMax;
+              pt.mesh.position.x = -pt.xSpan * (0.45 + 0.55 * Math.sin(pt.phase * 3.1) * 0.5 + 0.25);
+            }
+          } else if (pt.kind === 'breeze') {
+            pt.mesh.position.x += pt.driftX * delta * (0.85 + 0.35 * gust);
+            pt.mesh.position.y += Math.sin(tSec * pt.swayFreq + pt.phase) * pt.swayAmp * delta - pt.fallSpeed * delta;
+            if (pt.spinSpeed) {
+              pt.mesh.rotation.z += pt.spinSpeed * delta;
+              pt.mesh.rotation.y += pt.spinSpeed * 0.6 * delta;
+            }
+            if (pt.mesh.position.x > pt.xSpan) {
+              pt.mesh.position.x = -pt.xSpan;
+              pt.mesh.position.y = lerp(pt.yMin, pt.yMax, (Math.sin(pt.phase + tSec) * 0.5 + 0.5));
+            }
+          } else if (pt.kind === 'float') {
+            pt.mesh.position.y = pt.baseY + Math.sin(tSec * pt.freq + pt.phase) * pt.ampY;
+            pt.mesh.position.x = pt.baseX + Math.cos(tSec * pt.freq * 0.7 + pt.phase) * pt.ampX;
+          }
+        });
+        isl.weather.windStreaks.forEach((ws) => {
+          ws.mesh.position.x += ws.speed * delta * (0.8 + 0.35 * gust);
+          ws.mesh.position.y = ws.baseY + Math.sin(tSec * 1.4 + ws.phase) * ws.ampY;
+          if (ws.mesh.position.x > ws.span) {
+            ws.mesh.position.x = -ws.span;
+          }
+          const edgeFade = 1 - Math.pow(Math.min(1, Math.abs(ws.mesh.position.x) / ws.span), 2.2);
+          ws.mat.opacity = ws.maxOpacity * edgeFade * (0.65 + 0.35 * Math.sin(tSec * 1.9 + ws.phase));
+        });
+      }
     });
+
+    // Character wind hair flutter (root-pivoted bangs visibly sweep with wind gusts!)
+    const charGust = 0.75 + 0.52 * Math.sin(tSec * 1.55) + 0.28 * Math.sin(tSec * 3.4);
+    char.hairTufts.forEach((ht) => {
+      const flutter = Math.sin(tSec * (4.8 + activeWind * 2.5) + ht.phase) * 0.16 * activeWind * charGust;
+      const sway = Math.cos(tSec * (3.0 + activeWind * 1.6) + ht.phase * 1.2) * 0.11 * activeWind;
+      ht.mesh.rotation.z = ht.baseRZ + flutter + 0.08 * activeWind * charGust;
+      ht.mesh.rotation.x = ht.baseRX + sway;
+    });
+
+    // Multi-segment explorer scarf ripples continuously in the wind direction (+X)!
+    char.scarfAnchor.rotation.z = 0.36 - activeWind * 0.22 * charGust;
+    char.scarfSegments.forEach((seg, idx) => {
+      const wavePhase = tSec * (4.2 + activeWind * 2.6) - idx * 0.85;
+      const amp = (0.14 + idx * 0.08) * activeWind * charGust;
+      seg.rotation.y = Math.sin(wavePhase) * amp;
+      seg.rotation.z = Math.cos(wavePhase * 0.85 + 0.4) * amp * 0.55;
+    });
+
+    // Subtle snow dusting & cold breath on winter island (faster, unmistakable accumulation!)
+    const nearWinter = Math.abs(journeyPosition - 3) < 0.72; // index 3 is 'projects' (winter)
+    const targetSnow = nearWinter ? 0.96 : 0;
+    const snowRate = nearWinter ? 1.35 : 0.75;
+    char.snowMat.opacity = lerp(char.snowMat.opacity, targetSnow, Math.min(1, delta * snowRate));
+    char.snowMat.visible = char.snowMat.opacity > 0.02;
+
+    if (nearWinter && Math.abs(activePageIndex - journeyPosition) < 0.2) {
+      const bp = (tSec % 2.8) / 1.15;
+      if (bp < 1) {
+        char.breathSprite.position.set(0.02 * Math.sin(bp * 4), -0.02 + bp * 0.095, 0.17 + bp * 0.16);
+        const bs = 0.075 + bp * 0.145;
+        char.breathSprite.scale.set(bs, bs, 1);
+        char.breathMat.opacity = Math.sin(bp * Math.PI) * 0.72;
+      } else {
+        char.breathMat.opacity = 0;
+      }
+    } else {
+      char.breathMat.opacity = 0;
+    }
 
     // Advance journey position smoothly toward active scrolled section
     const distToPage = activePageIndex - journeyPosition;
